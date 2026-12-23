@@ -900,7 +900,8 @@
           "f": "2026-12-22"
         }
       ],
-      "arte": "picado"
+      "arte": "picado",
+      "sin_confirmar": true
     }
   ],
   "mexico_nota": "Sin incidentes nuevos confirmados contra organizaciones mexicanas en las últimas 36 horas; la novedad regulatoria es el modelo de madurez de la ATDT para la APF.",
