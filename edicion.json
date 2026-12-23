@@ -1,1025 +1,1160 @@
 {
-  "edicion": "2026-12-23",
-  "generado": "23 dic 2026, 16:30 (CDMX)",
-  "resumen": "Actualización de la tarde: CISA sumó a KEV cuatro fallas explotadas en Movable Type y Quantum CatDV Server, y Redis confirmó que las credenciales robadas en su incidente de desarrollo ya se usaron para accesos no autorizados; sigue vigente la alerta por el abuso de credenciales del ITSM de Ivanti y el día cero de Trellix HX. En GRC, México publicó en el DOF los lineamientos de la ATDT con cinco niveles de madurez en ciberseguridad para la APF (primera evaluación en 2027), el DOE de EE. UU. enfrenta el 24 de diciembre su plazo para las reglas de equipos de red eléctrica y faltan 9 días para la Circular 13/2026 de Banxico.",
-  "noticias": [
+ "edicion": "2026-12-23",
+ "generado": "23 dic 2026, 16:43 (CDMX)",
+ "resumen": "Actualización de la noche: Microsoft revela que los atacantes del caso Ivanti crearon sus propios secretos en tenants de clientes y entraron con ellos, así que rotar las credenciales originales no basta; además hay fallas críticas sin explotar en MongoDB Ops Manager y Grafana, y CISA sumó a KEV cuatro fallas en Movable Type y Quantum CatDV. En GRC, Nueva York multó a MoneyGram con 5 millones de dólares por fallas en el reseteo de MFA de su mesa de ayuda tercerizada, el DOE de EE. UU. enfrenta mañana su plazo para las reglas de equipos de red eléctrica y faltan 9 días para la Circular 13/2026 de Banxico.",
+ "noticias": [
+  {
+   "principal": true,
+   "titulo": "Avance Ivanti/Storm-3429: los atacantes crearon secretos propios en tenants de Microsoft y entraron con ellos",
+   "categoria": "Amenazas",
+   "severidad": "critica",
+   "explotada": true,
+   "kev": false,
+   "cve": [],
+   "resumen": "Microsoft detalla que, entre el 18 y el 21 de diciembre, Storm-3429 añadió secretos y certificados a otras aplicaciones y service principals de clientes de Ivanti y luego inició sesión con ellos, por lo que rotar solo las credenciales originales no basta. También buscó en buzones términos como «password» o «VPN» y en algunos casos obtuvo llaves de Azure Storage y credenciales de AKS.",
+   "accion": "Si algún cliente integra Ivanti ITSM con M365, conserve desde ya los logs de Entra ID y Graph desde el 17 de diciembre, elimine secretos, certificados y permisos añadidos desde esa fecha y rote los secretos guardados en buzones.",
+   "fuentes": [
     {
-      "principal": true,
-      "titulo": "Avance Ivanti/Storm-3429: intentos de abuso en cientos de clientes; Ivanti pide tratar como comprometidas las credenciales compartidas con su ITSM",
-      "categoria": "Amenazas",
-      "severidad": "critica",
-      "explotada": true,
-      "kev": false,
-      "cve": [],
-      "resumen": "Ivanti amplió su aviso: la base de credenciales de integración robada se ha intentado usar contra cientos de clientes, con abuso confirmado en un número limitado de tenants de Microsoft 365 vía Graph y persistencia en Entra ID. No hubo día cero; el ITSM en la nube sigue apagado sin fecha de regreso.",
-      "accion": "Si algún cliente integra Ivanti ITSM con M365, rote ya secretos de Exchange, Graph, Teams, Entra ID, ADFS y LDAP, bloquee el tráfico entrante del service principal de Ivanti y revise altas de credenciales en aplicaciones.",
-      "fuentes": [
-        {
-          "n": "The Hacker News",
-          "u": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
-          "f": "2026-12-22"
-        },
-        {
-          "n": "SecurityOnline",
-          "u": "https://securityonline.info/ivanti-itsm-credentials-actively-exploited/",
-          "f": "2026-12-21"
-        }
-      ],
-      "arte": "nube"
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html",
+     "f": "2026-12-23"
     },
     {
-      "titulo": "Trellix corrige tres fallas críticas en appliances HX, al menos una explotada como día cero",
-      "categoria": "Vulnerabilidades",
-      "severidad": "critica",
-      "explotada": true,
-      "kev": false,
-      "cve": [
-        "CVE-2026-13403",
-        "CVE-2026-107105",
-        "CVE-2026-107101"
-      ],
-      "resumen": "Las fallas (SSRF con ejecución remota sin autenticación y dos evasiones de autenticación) afectan a HX expuestos a internet; Trellix confirmó explotación el 5 de diciembre y ENISA ya las incluyó en su catálogo de explotadas, no así CISA.",
-      "accion": "Verifique que los appliances HX tengan las actualizaciones de diciembre, retírelos de internet y solicite a Trellix los IoC para buscar compromiso.",
-      "fuentes": [
-        {
-          "n": "SecurityWeek",
-          "u": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
-          "f": "2026-12-23"
-        }
-      ],
-      "arte": "escudo"
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+     "f": "2026-12-22"
     },
     {
-      "titulo": "CISA agrega a KEV cuatro fallas explotadas en Movable Type y Quantum CatDV Server",
-      "categoria": "Vulnerabilidades",
-      "severidad": "critica",
-      "explotada": true,
-      "kev": true,
-      "cve": [
-        "CVE-2026-125615",
-        "CVE-2026-144980",
-        "CVE-2026-156441",
-        "CVE-2026-156442"
-      ],
-      "resumen": "La más grave es CVE-2026-125615, una inyección de comandos sin autenticación en el asistente de instalación mt-wizard.cgi de Movable Type (CVSS 9.8) que JPCERT/CC y Six Apart reportan explotada; las de CatDV permiten crear cuentas sin autenticación e inyección SQL.",
-      "accion": "Actualice Movable Type a 9.3.3, 9.0.13 u 8.8.9 (o posterior), borre mt-wizard.cgi, actualice CatDV Server a 10.8.1 o posterior y revise cuentas de administrador desconocidas.",
-      "arte": "bicho",
-      "fuentes": [
-        {
-          "n": "CISA",
-          "u": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
-          "f": "2026-12-23"
-        },
-        {
-          "n": "JPCERT/CC",
-          "u": "https://www.jpcert.or.jp/english/at/2026/at260036.html",
-          "f": "2026-12"
-        }
-      ]
-    },
-    {
-      "titulo": "Avance Redis: las credenciales robadas en su incidente de desarrollo ya se usaron para accesos no autorizados",
-      "categoria": "Brechas",
-      "severidad": "alta",
-      "explotada": true,
-      "kev": false,
-      "cve": [],
-      "resumen": "Redis informó que parte de las credenciales expuestas el 13 de diciembre se usaron para obtener accesos, que ya restringió, y que los intentos continúan; dice que no hay clientes adicionales afectados ni acceso a bases de datos de producción.",
-      "accion": "Si usa packages.redis.io, reemplace la llave de firma APT anterior y siga la guía oficial de Redis sobre versiones antes de actualizar automáticamente.",
-      "arte": "fuga",
-      "fuentes": [
-        {
-          "n": "The Hacker News",
-          "u": "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html",
-          "f": "2026-12"
-        },
-        {
-          "n": "Redis",
-          "u": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
-          "f": "2026-12-16"
-        }
-      ]
-    },
-    {
-      "titulo": "CISA agrega a KEV la evasión de sandbox de ServiceNow AI Platform y el día cero de iOS",
-      "categoria": "Vulnerabilidades",
-      "severidad": "critica",
-      "explotada": true,
-      "kev": true,
-      "cve": [
-        "CVE-2026-138442",
-        "CVE-2026-145459"
-      ],
-      "resumen": "El 22 de diciembre CISA confirmó explotación de CVE-2026-138442 (CVSS 9.3, ejecución de código sin autenticación en ServiceNow) y del fallo de MobileBackup en iOS/iPadOS que Apple corrigió esta semana.",
-      "accion": "Clientes con ServiceNow autoalojado: aplicar los parches Zurich/Australia/Brazil indicados; forzar la actualización de iPhone e iPad corporativos vía MDM.",
-      "fuentes": [
-        {
-          "n": "CISA (vía OpenText Community)",
-          "u": "https://community.opentextcybersecurity.com/vulnerability-vault-228/alert-cisa-adds-two-known-exploited-vulnerabilities-to-catalog-release-date-december-22-2026-366546",
-          "f": "2026-12-22"
-        },
-        {
-          "n": "The Hacker News",
-          "u": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
-          "f": "2026-12-18"
-        }
-      ],
-      "arte": "telefono"
-    },
-    {
-      "titulo": "OpenWrt corrige una falla de 13 años en su interfaz web que da root sin iniciar sesión",
-      "categoria": "Vulnerabilidades",
-      "severidad": "alta",
-      "explotada": false,
-      "kev": false,
-      "cve": [],
-      "resumen": "GHSA-788h-w5m4-j5xv (CVSS 9.8, aún sin CVE) afecta a uhttpd con uhttpd-mod-ubus; se corrige en OpenWrt 25.12.7 y la rama 24.10 no recibirá arreglo. No hay reportes de explotación.",
-      "accion": "Actualice routers OpenWrt a 25.12.7 o limite la interfaz web a una red de administración; cambiar la contraseña no mitiga.",
-      "fuentes": [
-        {
-          "n": "The Hacker News",
-          "u": "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html",
-          "f": "2026-12-22"
-        }
-      ],
-      "arte": "router"
-    },
-    {
-      "titulo": "AdvancedMD apaga su plataforma en la nube, usada por 65,000 profesionales de salud en EE. UU.",
-      "categoria": "Brechas",
-      "severidad": "alta",
-      "explotada": false,
-      "kev": false,
-      "cve": [],
-      "resumen": "Tras detectar actividad no autorizada el 17 de diciembre, la empresa cortó expedientes, agenda, recetas y facturación de más de 14,000 consultorios; todos los usuarios deberán cambiar contraseña y ya enfrenta una demanda colectiva.",
-      "accion": "Buen caso para revisar con clientes del sector salud su plan de continuidad ante la caída de un SaaS crítico (ISO 22301).",
-      "fuentes": [
-        {
-          "n": "SecurityWeek",
-          "u": "https://www.securityweek.com/cyberattack-disrupts-healthcare-platform-used-by-65000-us-practitioners/",
-          "f": "2026-12-22"
-        }
-      ],
-      "arte": "salud"
-    },
-    {
-      "titulo": "Guitar Center: robo de datos de tarjeta de 4.3 millones de clientes por una llave API en una app heredada",
-      "categoria": "Brechas",
-      "severidad": "alta",
-      "explotada": false,
-      "kev": false,
-      "cve": [],
-      "resumen": "Los atacantes usaron una llave API incrustada en una aplicación legada y una falla en un servidor expuesto para extraer pedidos en línea de 2015 a noviembre de 2026, junto con la llave que descifraba los números de tarjeta.",
-      "accion": "Inventariar y retirar componentes heredados expuestos y buscar secretos incrustados en código y aplicaciones antiguas.",
-      "fuentes": [
-        {
-          "n": "The Record",
-          "u": "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach",
-          "f": "2026-12-22"
-        }
-      ],
-      "arte": "tarjeta"
-    },
-    {
-      "titulo": "Nestlé: se filtra su directorio de Entra ID con más de un millón de correos",
-      "categoria": "Brechas",
-      "severidad": "media",
-      "explotada": false,
-      "kev": false,
-      "cve": [],
-      "resumen": "El grupo de extorsión The Cabal publicó el directorio con nombres, correos, puestos y ubicaciones de empleados e invitados; otro grupo, Emperador, reclama 51 GB y pide 80 millones de dólares.",
-      "accion": "Anticipe campañas de phishing dirigidas a proveedores y socios de Nestlé en México.",
-      "fuentes": [
-        {
-          "n": "SecurityWeek",
-          "u": "https://www.securityweek.com/1-million-email-addresses-exposed-in-nestle-data-breach/",
-          "f": "2026-12-22"
-        }
-      ],
-      "arte": "correo"
-    },
-    {
-      "titulo": "Yazio: acceso a datos de hasta 26.5 millones de usuarios de la app de nutrición",
-      "categoria": "Brechas",
-      "severidad": "media",
-      "explotada": false,
-      "kev": false,
-      "cve": [],
-      "resumen": "Con credenciales técnicas comprometidas, los atacantes entraron a un entorno de analítica y vieron nombres, correos, fechas de nacimiento y perfiles de salud y nutrición; la empresa rechazó pagar un rescate.",
-      "accion": "",
-      "fuentes": [
-        {
-          "n": "SecurityWeek",
-          "u": "https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/",
-          "f": "2026-12-22"
-        }
-      ],
-      "arte": "llave"
-    },
-    {
-      "titulo": "EE. UU. imputa a dos presuntos miembros de ShinyHunters y fundadores de BreachForums",
-      "categoria": "Industria",
-      "severidad": "info",
-      "explotada": false,
-      "kev": false,
-      "cve": [],
-      "resumen": "Los franceses Adel Zohair El Mainy y Rafael Lenoir, detenidos en Francia, son acusados por ataques a más de 60 empresas y extorsiones con cobros superiores a 6.9 millones de dólares.",
-      "accion": "",
-      "fuentes": [
-        {
-          "n": "SecurityWeek",
-          "u": "https://www.securityweek.com/us-charges-two-suspected-shinyhunters-hackers-held-in-france/",
-          "f": "2026-12-22"
-        },
-        {
-          "n": "The Hacker News",
-          "u": "https://thehackernews.com/2026/12/us-unseals-shinyhunters-indictment-over.html",
-          "f": "2026-12-22"
-        }
-      ],
-      "arte": "mazo"
-    },
-    {
-      "titulo": "OpenAI lanza GPT-6.2 Cyber, que encuentra y parcha fallas en binarios sin código fuente",
-      "categoria": "IA",
-      "severidad": "info",
-      "explotada": false,
-      "kev": false,
-      "cve": [],
-      "resumen": "OpenAI calificó sus capacidades como críticas y limitó el acceso a socios seleccionados; el modelo encadenó seis fallas en un appliance de seguridad para obtener root remoto en una prueba.",
-      "accion": "",
-      "fuentes": [
-        {
-          "n": "SecurityWeek",
-          "u": "https://www.securityweek.com/openais-new-gpt-6-2-cyber-finds-and-patches-flaws-without-source-code/",
-          "f": "2026-12-22"
-        }
-      ],
-      "arte": "chip"
-    },
-    {
-      "titulo": "Australia: la ola de ataques a Woolworths, Australia Post y otros es obra de crimen organizado, no de Estados",
-      "categoria": "Amenazas",
-      "severidad": "media",
-      "explotada": false,
-      "kev": false,
-      "cve": [],
-      "resumen": "La directora del ACSC atribuyó los incidentes a sindicatos criminales; Woolworths expuso unos 14 millones de registros y mantiene suspendida su venta en línea.",
-      "accion": "",
-      "fuentes": [
-        {
-          "n": "SecurityWeek",
-          "u": "https://www.securityweek.com/australia-says-criminal-groups-not-state-actors-are-behind-a-wave-of-cyberattacks/",
-          "f": "2026-12-22"
-        }
-      ],
-      "arte": "globo"
-    },
-    {
-      "titulo": "Reino Unido: el Partido Laborista confirma acceso a datos de miembros",
-      "categoria": "Brechas",
-      "severidad": "media",
-      "explotada": false,
-      "kev": false,
-      "cve": [],
-      "resumen": "El incidente obligó a apagar herramientas de campaña y membresía; el partido dice que sus sistemas de donaciones y datos financieros no fueron afectados.",
-      "accion": "",
-      "fuentes": [
-        {
-          "n": "The Record",
-          "u": "https://therecord.media/uk-labor-party-data-breach",
-          "f": "2026-12-22"
-        }
-      ],
-      "arte": "servidor"
-    },
-    {
-      "titulo": "Rusia: presunto ciberataque detiene a cuatro cadenas de farmacias de Erkapharm",
-      "categoria": "Ransomware",
-      "severidad": "media",
-      "explotada": false,
-      "kev": false,
-      "cve": [],
-      "resumen": "Farmacias, sitios, apps y soporte quedaron fuera de servicio en Moscú y San Petersburgo; la empresa habla de problemas técnicos y nadie ha reivindicado el ataque.",
-      "accion": "",
-      "fuentes": [
-        {
-          "n": "The Record",
-          "u": "https://therecord.media/russia-pharmacies-cyberattack-outage",
-          "f": "2026-12-22"
-        }
-      ],
-      "arte": "farmacia"
-    },
-    {
-      "titulo": "FBI expone CITA Lab, falsa empresa norcoreana que usaba pruebas de código para infectar a DevOps",
-      "categoria": "Amenazas",
-      "severidad": "media",
-      "explotada": true,
-      "kev": false,
-      "cve": [],
-      "resumen": "TraderTraitor ofrecía empleos y revisiones de código que instalaban malware en equipos de personal de cripto; se le liga al robo de 6,300 millones de dólares a Binance.",
-      "accion": "Instruir al equipo técnico a no ejecutar repositorios de supuestos reclutadores fuera de un entorno aislado.",
-      "fuentes": [
-        {
-          "n": "The Hacker News",
-          "u": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html",
-          "f": "2026-12-21"
-        }
-      ],
-      "arte": "codigo"
-    },
-    {
-      "titulo": "Anthropic dice que su escáner de código abierto ayudó a corregir más de 21,000 vulnerabilidades",
-      "categoria": "IA",
-      "severidad": "info",
-      "explotada": false,
-      "kev": false,
-      "cve": [],
-      "resumen": "Según la empresa, el servicio gratuito OSS Scanner ayudó a mantenedores de proyectos abiertos a corregir más de 21,000 fallas en dos meses; insiste en que la revisión humana sigue siendo indispensable.",
-      "accion": "",
-      "arte": "radar",
-      "fuentes": [
-        {
-          "n": "Security Affairs",
-          "u": "https://securityaffairs.com/206287/ai/anthropic-says-its-oss-scanner-helped-fix-more-than-21000-vulnerabilities.html",
-          "f": "2026-12-23"
-        }
-      ]
+     "n": "SecurityOnline",
+     "u": "https://securityonline.info/ivanti-itsm-credentials-actively-exploited/",
+     "f": "2026-12-21"
     }
-  ],
-  "grc": [
+   ],
+   "arte": "nube"
+  },
+  {
+   "titulo": "Trellix corrige tres fallas críticas en appliances HX, al menos una explotada como día cero",
+   "categoria": "Vulnerabilidades",
+   "severidad": "critica",
+   "explotada": true,
+   "kev": false,
+   "cve": [
+    "CVE-2026-13403",
+    "CVE-2026-107105",
+    "CVE-2026-107101"
+   ],
+   "resumen": "Las fallas (SSRF con ejecución remota sin autenticación y dos evasiones de autenticación) afectan a HX expuestos a internet; Trellix confirmó explotación el 5 de diciembre y ENISA ya las incluyó en su catálogo de explotadas, no así CISA.",
+   "accion": "Verifique que los appliances HX tengan las actualizaciones de diciembre, retírelos de internet y solicite a Trellix los IoC para buscar compromiso.",
+   "fuentes": [
     {
-      "titulo": "México: la ATDT publica en el DOF lineamientos con cinco niveles de madurez en ciberseguridad para la APF",
-      "ambito": "México",
-      "tipo": "Publicación",
-      "resumen": "Los lineamientos, publicados el 16 de diciembre, piden a dependencias y entidades federales acreditar su nivel de madurez con evidencia de que los controles funcionan; la primera evaluación ordinaria será en 2027.",
-      "implicacion": "Proveedores de la APF y clientes del sector público deben prepararse para demostrar controles operando, no solo políticas; un SGSI ISO 27001 con métricas y auditoría interna facilita la evidencia.",
-      "arte": "gobierno",
-      "fuentes": [
-        {
-          "n": "DOF",
-          "u": "https://dof.gob.mx/index_113.php?year=2026&month=12&day=16",
-          "f": "2026-12-16"
-        },
-        {
-          "n": "Código Qro",
-          "u": "https://codigoqro.mx/nota/region-4/2026/12/17/gobierno-federal-evaluara-nivel-ciberseguridad-dependencias-2027",
-          "f": "2026-12-17"
-        }
-      ]
-    },
-    {
-      "titulo": "Colorado: leyes de decisiones automatizadas (ADMT) y de chatbots entran en vigor el 1 de enero",
-      "ambito": "EE. UU.",
-      "tipo": "Ley / regulación",
-      "resumen": "Las leyes aplican desde el 1 de enero de 2027 aunque las reglas del fiscal aún no se publican en definitiva; exigen revisión humana (acuse en 10 días, resolución en 45) y conservar registros 3 años, con primer reporte anual de chatbots el 1 de julio de 2027.",
-      "implicacion": "Clientes con operaciones o usuarios en Colorado que usen IA para decisiones o chatbots deben mapear estos controles; encaja con un SGIA bajo ISO 42001.",
-      "fuentes": [
-        {
-          "n": "Cloud Security Alliance",
-          "u": "https://labs.cloudsecurityalliance.org/research/alt-ciso-briefing-2026-12-22/",
-          "f": "2026-12-22"
-        },
-        {
-          "n": "Wiley",
-          "u": "https://www.wiley.law/alert-Colorados-AI-Rules-Are-Here-Key-Dates-and-Steps-for-ADMT-and-Chatbot-Compliance",
-          "f": "2026-12-09"
-        }
-      ],
-      "arte": "balanza"
-    },
-    {
-      "titulo": "EDPB aprueba el sello europeo «GDPR Processor» de la CNIL para encargados del tratamiento",
-      "ambito": "Unión Europea",
-      "tipo": "Publicación",
-      "resumen": "El Comité Europeo de Protección de Datos aprobó los criterios franceses como Sello Europeo de Protección de Datos y aclaró que el art. 10 del RGPD solo cubre datos de procedimientos penales.",
-      "implicacion": "Proveedores mexicanos que tratan datos de clientes europeos tendrán una certificación RGPD reconocida en toda la UE que complementa ISO/IEC 27701.",
-      "fuentes": [
-        {
-          "n": "EDPB",
-          "u": "https://www.edpb.europa.eu/news/edpb-adopts-opinion-on-processing-of-personal-data-about-criminal-offences-and-approves-french_en",
-          "f": "2026-12-16"
-        }
-      ],
-      "arte": "documento"
-    },
-    {
-      "titulo": "Cyber Resilience Act: la Comisión publica preguntas frecuentes sobre evaluación de conformidad",
-      "ambito": "Unión Europea",
-      "tipo": "Seguimiento",
-      "resumen": "El documento orienta a autoridades, fabricantes y organismos de evaluación sobre el régimen de conformidad del CRA y se actualizará periódicamente.",
-      "implicacion": "Útil para clientes que exportan software o dispositivos conectados a la UE y deben preparar su evaluación antes del cumplimiento completo en diciembre de 2027.",
-      "fuentes": [
-        {
-          "n": "Comisión Europea",
-          "u": "https://digital-strategy.ec.europa.eu/en/library/frequently-asked-questions-implementation-conformity-assessment-regime-under-cyber-resilience-act",
-          "f": "2026-12-11"
-        }
-      ],
-      "arte": "engrane"
-    },
-    {
-      "titulo": "Banxico: faltan 9 días para la Circular 13/2026 y su aviso de incidentes en 30 minutos",
-      "ambito": "México",
-      "tipo": "Plazo",
-      "resumen": "Desde el 1 de enero de 2027 las instituciones de crédito deberán avisar a Banxico de incidentes en 30 minutos y dar seguimiento en 24 horas.",
-      "implicacion": "Revise con clientes financieros que el procedimiento de respuesta a incidentes y los contactos de escalamiento ya estén probados.",
-      "fuentes": [
-        {
-          "n": "CiberLATAM",
-          "u": "https://ciberlatam.com/noticias/banxico-endurece-reporte-incidentes-30",
-          "f": "2026-11-13"
-        }
-      ],
-      "arte": "boveda"
-    },
-    {
-      "titulo": "EE. UU.: vence el 24 de diciembre el plazo del DOE para publicar reglas sobre equipos extranjeros en la red eléctrica",
-      "ambito": "EE. UU.",
-      "tipo": "Plazo",
-      "resumen": "La orden ejecutiva de agosto obliga al Departamento de Energía a emitir reglas que restrinjan conectar ciertos equipos de origen extranjero (transformadores, inversores, baterías y su software) al sistema eléctrico de 69 kV o más; al 23 de diciembre seguían pendientes.",
-      "implicacion": "Fabricantes e integradores mexicanos que venden equipo o software al sector eléctrico de EE. UU. deben revisar origen de componentes y accesos remotos en su cadena de suministro.",
-      "arte": "calendario",
-      "fuentes": [
-        {
-          "n": "Security Boulevard",
-          "u": "https://securityboulevard.com/2026/12/daily-ot-security-news-december-23-2026/",
-          "f": "2026-12-23"
-        },
-        {
-          "n": "Forbes",
-          "u": "https://www.forbes.com/sites/annabroughel/2026/12/17/trumps-new-grid-security-order-could-make-electricity-more-expensive/",
-          "f": "2026-12-17"
-        }
-      ]
+     "n": "SecurityWeek",
+     "u": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
+     "f": "2026-12-23"
     }
-  ],
-  "agenda": [
+   ],
+   "arte": "escudo"
+  },
+  {
+   "titulo": "CISA agrega a KEV cuatro fallas explotadas en Movable Type y Quantum CatDV Server",
+   "categoria": "Vulnerabilidades",
+   "severidad": "critica",
+   "explotada": true,
+   "kev": true,
+   "cve": [
+    "CVE-2026-125615",
+    "CVE-2026-144980",
+    "CVE-2026-156441",
+    "CVE-2026-156442"
+   ],
+   "resumen": "La más grave es CVE-2026-125615, una inyección de comandos sin autenticación en el asistente de instalación mt-wizard.cgi de Movable Type (CVSS 9.8) que JPCERT/CC y Six Apart reportan explotada; las de CatDV permiten crear cuentas sin autenticación e inyección SQL.",
+   "accion": "Actualice Movable Type a 9.3.3, 9.0.13 u 8.8.9 (o posterior), borre mt-wizard.cgi, actualice CatDV Server a 10.8.1 o posterior y revise cuentas de administrador desconocidas.",
+   "arte": "bicho",
+   "fuentes": [
     {
-      "fecha": "2026-12-23",
-      "evento": "Vence el plazo de CISA para corregir F5 AI Guardrails y AI Red Team CVE-2026-144435 (agencias federales de EE. UU.)",
-      "ambito": "EE. UU.",
-      "fuente": {
-        "n": "The Hacker News",
-        "u": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html",
-        "f": "2026-12-10"
-      }
+     "n": "CISA",
+     "u": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+     "f": "2026-12-23"
     },
     {
-      "fecha": "2026-12-24",
-      "evento": "Vence el plazo de CISA para corregir PAN-OS CVE-2026-0342 (agencias federales de EE. UU.)",
-      "ambito": "EE. UU.",
-      "fuente": {
-        "n": "The Hacker News",
-        "u": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html",
-        "f": "2026-12-10"
-      }
-    },
-    {
-      "fecha": "2026-12-24",
-      "evento": "Vence el plazo del DOE de EE. UU. para publicar las reglas sobre equipos de origen extranjero en la red eléctrica",
-      "ambito": "EE. UU.",
-      "fuente": {
-        "n": "Security Boulevard",
-        "u": "https://securityboulevard.com/2026/12/daily-ot-security-news-december-23-2026/",
-        "f": "2026-12-23"
-      }
-    },
-    {
-      "fecha": "2026-12-25",
-      "evento": "Vence el plazo de CISA para corregir ServiceNow AI Platform CVE-2026-138442 y el día cero de iOS CVE-2026-145459 (agencias federales de EE. UU.)",
-      "ambito": "EE. UU.",
-      "fuente": {
-        "n": "Security Affairs",
-        "u": "https://securityaffairs.com/206230/hacking/u-s-cisa-adds-servicenow-and-apple-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
-        "f": "2026-12-23"
-      }
-    },
-    {
-      "fecha": "2026-12-30",
-      "evento": "FinCEN: nueva fecha límite para los reportes afectados por la interrupción de sus sistemas",
-      "ambito": "EE. UU.",
-      "fuente": {
-        "n": "The Hacker News",
-        "u": "https://thehackernews.com/2026/11/us-treasurys-fincen-takes-some-systems.html",
-        "f": "2026-11-25"
-      }
-    },
-    {
-      "fecha": "2026-12-30",
-      "evento": "Vence el plazo de CISA para CVE-2024-25608, CVE-2024-3157, CVE-2025-4123 y CVE-2025-54249, del lote récord de 22 añadidas a KEV (agencias federales de EE. UU.)",
-      "ambito": "EE. UU.",
-      "fuente": {
-        "n": "Security Affairs",
-        "u": "https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html",
-        "f": "2026-12-17"
-      }
-    },
-    {
-      "fecha": "2026-12-31",
-      "evento": "Argentina: bancos y billeteras virtuales deben definir estructura y responsables del plan antifraude del BCRA (según prensa)",
-      "ambito": "LATAM",
-      "fuente": {
-        "n": "CiberLATAM",
-        "u": "https://ciberlatam.com/noticias/bcra-ordena-plan-antifraude-comun",
-        "f": "2026-11-29"
-      }
-    },
-    {
-      "fecha": "2026-12-31",
-      "evento": "India: las cuentas existentes de WhatsApp, Telegram y Signal deben quedar vinculadas a la SIM",
-      "ambito": "Global",
-      "fuente": {
-        "n": "The Hacker News",
-        "u": "https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html",
-        "f": "2026-12-14"
-      }
-    },
-    {
-      "fecha": "2026-12-31",
-      "evento": "PHP 8.2 llega al fin de su soporte de seguridad",
-      "ambito": "Global",
-      "fuente": {
-        "n": "SecurityWeek",
-        "u": "https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/",
-        "f": "2026-12-17"
-      }
-    },
-    {
-      "fecha": "2027-01-01",
-      "evento": "México: entra en vigor la Circular 13/2026 de Banxico (aviso de incidentes en 30 minutos y seguimiento en 24 horas para instituciones de crédito)",
-      "ambito": "México",
-      "fuente": {
-        "n": "CiberLATAM",
-        "u": "https://ciberlatam.com/noticias/banxico-endurece-reporte-incidentes-30",
-        "f": "2026-11-13"
-      }
-    },
-    {
-      "fecha": "2027-01-01",
-      "evento": "India: las cuentas nuevas de apps de mensajería solo podrán crearse con vínculo a SIM",
-      "ambito": "Global",
-      "fuente": {
-        "n": "The Hacker News",
-        "u": "https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html",
-        "f": "2026-12-14"
-      }
-    },
-    {
-      "fecha": "2027-01-01",
-      "evento": "Vence el plazo de CISA para corregir Acronis Backup para cPanel CVE-2026-152070 y CVE-2026-152079 (agencias federales de EE. UU.)",
-      "ambito": "EE. UU.",
-      "fuente": {
-        "n": "The Hacker News",
-        "u": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
-        "f": "2026-12-19"
-      }
-    },
-    {
-      "fecha": "2027-01-01",
-      "evento": "Colorado: entran en vigor la ADMT Act y la Chatbot Safety Act",
-      "ambito": "EE. UU.",
-      "fuente": {
-        "n": "Wiley",
-        "u": "https://www.wiley.law/alert-Colorados-AI-Rules-Are-Here-Key-Dates-and-Steps-for-ADMT-and-Chatbot-Compliance",
-        "f": "2026-12-09"
-      }
-    },
-    {
-      "fecha": "2027-01-01",
-      "evento": "México: la ATDT inicia en 2027 la primera evaluación ordinaria de madurez en ciberseguridad de la APF (fecha exacta por definir)",
-      "ambito": "México",
-      "fuente": {
-        "n": "Código Qro",
-        "u": "https://codigoqro.mx/nota/region-4/2026/12/17/gobierno-federal-evaluara-nivel-ciberseguridad-dependencias-2027",
-        "f": "2026-12-17"
-      }
-    },
-    {
-      "fecha": "2027-01-15",
-      "evento": "Chile: fecha límite para designar el Consejo de la Agencia de Protección de Datos Personales",
-      "ambito": "LATAM",
-      "fuente": {
-        "n": "CiberLATAM",
-        "u": "https://ciberlatam.com/noticias/chile-posterga-ley-datos-15",
-        "f": "2026-11-25"
-      }
-    },
-    {
-      "fecha": "2027-01-15",
-      "evento": "Cierre de comentarios del borrador de Trust Services Criteria 2027 de SOC 2 (AICPA), con puntos de enfoque de IA",
-      "ambito": "EE. UU.",
-      "fuente": {
-        "n": "Cloud Security Alliance",
-        "u": "https://labs.cloudsecurityalliance.org/research/csa-research-note-soc2-2027-tsc-ai-points-of-focus-20261216/",
-        "f": "2026-12-16"
-      }
-    },
-    {
-      "fecha": "2027-01-21",
-      "evento": "ENISA: cierre de comentarios del borrador de guía técnica para defenderse de amenazas impulsadas por IA (entidades NIS2)",
-      "ambito": "Unión Europea",
-      "fuente": {
-        "n": "Cloud Security Alliance",
-        "u": "https://labs.cloudsecurityalliance.org/research/csa-research-note-enisa-ai-powered-threats-advisory-consulta",
-        "f": "2026-12-20"
-      }
-    },
-    {
-      "fecha": "2027-01-29",
-      "evento": "Cierre de comentarios del borrador NIST SP 800-38Ar1 (modos de operación de cifrado por bloques)",
-      "ambito": "NIST",
-      "fuente": {
-        "n": "NIST CSRC",
-        "u": "https://csrc.nist.gov/News/2026/nist-releases-sp-800-38ar1-ipd-for-comments",
-        "f": "2026-12-09"
-      }
-    },
-    {
-      "fecha": "2027-02-01",
-      "evento": "Hong Kong: cierre de comentarios del documento de la HKMA sobre registro de agentes de IA en la banca",
-      "ambito": "Global",
-      "fuente": {
-        "n": "Cloud Security Alliance",
-        "u": "https://labs.cloudsecurityalliance.org/research/alt-ciso-briefing-2026-11-28/",
-        "f": "2026-11-28"
-      }
-    },
-    {
-      "fecha": "2027-02-01",
-      "evento": "Google Workspace: los agentes de IA que llamen directo a las API REST quedan limitados a cuotas estándar; deben usar MCP o la CLI",
-      "ambito": "Global",
-      "fuente": {
-        "n": "Help Net Security",
-        "u": "https://www.helpnetsecurity.com/2026/11/26/google-ai-agent-security-requirements/",
-        "f": "2026-11-26"
-      }
-    },
-    {
-      "fecha": "2027-02-08",
-      "evento": "Cierre de comentarios del borrador NIST SI RMF 2.0 (gestión de riesgos de IA)",
-      "ambito": "NIST",
-      "fuente": {
-        "n": "CDO Magazine",
-        "u": "https://www.cdomagazine.tech/us-federal-news-bureau/nist-seeks-public-comment-on-updated-super-intelligence-risk-management-framework",
-        "f": "2026-12-09"
-      }
-    },
-    {
-      "fecha": "2027-02-12",
-      "evento": "Cierre de comentarios de los borradores NIST IR 8605 y 8605A (sobreposiciones SP 800-53 para sistemas de IA)",
-      "ambito": "NIST",
-      "fuente": {
-        "n": "NIST CSRC",
-        "u": "https://csrc.nist.gov/News/2026/nist-ir-8605-ipd-series-released-for-comments",
-        "f": "2026-12-11"
-      }
-    },
-    {
-      "fecha": "2027-02-16",
-      "evento": "Cierre de la solicitud de información de NIST sobre detección forense de deepfakes (Guardians of Forensic Evidence)",
-      "ambito": "NIST",
-      "fuente": {
-        "n": "NIST",
-        "u": "https://www.nist.gov/news-events/news/2026/12/nist-initiates-effort-help-distinguish-deepfakes-real-evidence",
-        "f": "2026-12-17"
-      }
-    },
-    {
-      "fecha": "2027-03-01",
-      "evento": "Termina la campaña Countershift del FBI contra ataques acelerados por IA y robo de credenciales",
-      "ambito": "EE. UU.",
-      "fuente": {
-        "n": "Cyber Security News",
-        "u": "https://cybersecuritynews.com/fbi-launches-90-day-countershift-campaign/",
-        "f": "2026-12-01"
-      }
-    },
-    {
-      "fecha": "2027-03-01",
-      "evento": "Brasil: las plataformas deben publicar sus informes de transparencia y riesgos sistémicos conforme a la guía preliminar de la ANPD (Marco Civil da Internet)",
-      "ambito": "LATAM",
-      "fuente": {
-        "n": "CiberLATAM",
-        "u": "https://ciberlatam.com/noticias/anpd-fija-guia-preliminar-reportes",
-        "f": "2026-12-20"
-      }
-    },
-    {
-      "fecha": "2027-03-04",
-      "evento": "Cierre de comentarios del segundo borrador del NIST IR 8546 (perfil CSF 2.0 para manufactura de semiconductores)",
-      "ambito": "NIST",
-      "fuente": {
-        "n": "NIST CSRC",
-        "u": "https://csrc.nist.gov/News/2026/csf-2-0-semiconductor-manufacturing-profile",
-        "f": "2026-12-02"
-      }
-    },
-    {
-      "fecha": "2027-03-15",
-      "evento": "Chrome empieza a desconfiar de las autoridades certificadoras con llaves ECDSA P-256",
-      "ambito": "Global",
-      "fuente": {
-        "n": "The Hacker News",
-        "u": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
-        "f": "2026-12-04"
-      }
-    },
-    {
-      "fecha": "2027-03-18",
-      "evento": "Brasil: la ANPD inicia la fiscalización de mecanismos de verificación de edad (adaptación hasta el 17 de marzo)",
-      "ambito": "LATAM",
-      "fuente": {
-        "n": "CiberLATAM",
-        "u": "https://ciberlatam.com/noticias/anpd-fija-fiscalizacion-guia-verificacion",
-        "f": "2026-12-12"
-      }
-    },
-    {
-      "fecha": "2027-04-01",
-      "evento": "Uruguay: entran en vigor las notificaciones digitales para sujetos obligados por la Ley 18.381 (prórroga de la UAIP)",
-      "ambito": "LATAM",
-      "fuente": {
-        "n": "CiberLATAM",
-        "u": "https://ciberlatam.com/noticias/uruguay-prorroga-notificaciones-digitales-2027",
-        "f": "2026-12-01"
-      }
-    },
-    {
-      "fecha": "2027-06-12",
-      "evento": "México: entran en vigor los requisitos de seguridad informática 4, 6, 10, 11 y 12 del Anexo 1 de la Circular 16/2026 de Banxico",
-      "ambito": "México",
-      "fuente": {
-        "n": "CiberLATAM",
-        "u": "https://ciberlatam.com/noticias/banxico-fija-nuevas-reglas-seguridad",
-        "f": "2026-12-11"
-      }
-    },
-    {
-      "fecha": "2027-07-01",
-      "evento": "Colorado: primer reporte anual de operadores de chatbots de IA",
-      "ambito": "EE. UU.",
-      "fuente": {
-        "n": "Wiley",
-        "u": "https://www.wiley.law/alert-Colorados-AI-Rules-Are-Here-Key-Dates-and-Steps-for-ADMT-and-Chatbot-Compliance",
-        "f": "2026-12-09"
-      }
-    },
-    {
-      "fecha": "2027-07-30",
-      "evento": "Fin de la transición de ANAB a ISO/IEC 27701:2025",
-      "ambito": "Normas ISO",
-      "fuente": {
-        "n": "Glocal Insight",
-        "u": "https://www.glocalinsight.com/resources/iso-standards-revision-tracker/",
-        "f": "2026-11-19"
-      }
-    },
-    {
-      "fecha": "2027-09-01",
-      "evento": "Argentina: vigencia plena del plan antifraude común del BCRA para bancos y billeteras virtuales (según prensa)",
-      "ambito": "LATAM",
-      "fuente": {
-        "n": "CiberLATAM",
-        "u": "https://ciberlatam.com/noticias/bcra-ordena-plan-antifraude-comun",
-        "f": "2026-11-29"
-      }
-    },
-    {
-      "fecha": "2027-09-30",
-      "evento": "México: participantes del sistema de pagos con tarjeta deben cumplir los artículos de seguridad y continuidad de las reglas de la CNBV",
-      "ambito": "México",
-      "fuente": {
-        "n": "CiberLATAM",
-        "u": "https://ciberlatam.com/noticias/banxico-refuerza-ciberseguridad-pagos-tarjetas",
-        "f": "2026-12-03"
-      }
-    },
-    {
-      "fecha": "2027-10-15",
-      "evento": "Chile: entra en vigor la Ley 21.719 de protección de datos personales (pospuesta por la Ley 21.855)",
-      "ambito": "LATAM",
-      "fuente": {
-        "n": "CiberLATAM",
-        "u": "https://ciberlatam.com/noticias/chile-posterga-ley-datos-15",
-        "f": "2026-11-25"
-      }
-    },
-    {
-      "fecha": "2027-12-02",
-      "evento": "AI Act: obligaciones para sistemas de IA de alto riesgo del Anexo III",
-      "ambito": "Unión Europea",
-      "fuente": {
-        "n": "Cloud Security Alliance",
-        "u": "https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-omnibus-vii-deadline-delay-20260/",
-        "f": "2026-07-08"
-      }
-    },
-    {
-      "fecha": "2027-12-11",
-      "evento": "Cyber Resilience Act: cumplimiento completo para productos con elementos digitales",
-      "ambito": "Unión Europea",
-      "fuente": {
-        "n": "Cloud Security Alliance",
-        "u": "https://labs.cloudsecurityalliance.org/research/csa-research-note-enisa-state-of-cybersecurity-union-2026-20/",
-        "f": "2026-11-16"
-      }
-    },
-    {
-      "fecha": "2027-12-13",
-      "evento": "México: entrada en vigor general de la Circular 16/2026 de Banxico (según prensa)",
-      "ambito": "México",
-      "fuente": {
-        "n": "CiberLATAM",
-        "u": "https://ciberlatam.com/noticias/banxico-refuerza-controles-entidades-financieras",
-        "f": "2026-12-14"
-      }
-    },
-    {
-      "fecha": "2028-08-02",
-      "evento": "AI Act: obligaciones para IA de alto riesgo integrada en productos (Anexo I)",
-      "ambito": "Unión Europea",
-      "fuente": {
-        "n": "Cloud Security Alliance",
-        "u": "https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-omnibus-vii-deadline-delay-20260/",
-        "f": "2026-07-08"
-      }
-    },
-    {
-      "fecha": "2029-09-30",
-      "evento": "Fin de la transición a ISO 9001:2026: los certificados ISO 9001:2015 dejan de ser válidos",
-      "ambito": "Normas ISO",
-      "fuente": {
-        "n": "KMKey",
-        "u": "https://www.kmkey.com/iso-9001-2026-que-cambia-respecto-a-2015/",
-        "f": "2026-09-25"
-      }
-    },
-    {
-      "fecha": "2030-12-31",
-      "evento": "EE. UU.: sistemas federales de alto valor o alto impacto deben usar intercambio de llaves poscuántico",
-      "ambito": "EE. UU.",
-      "fuente": {
-        "n": "The Hacker News",
-        "u": "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html",
-        "f": "2026-12-03"
-      }
-    },
-    {
-      "fecha": "2031-01-01",
-      "evento": "Reino Unido: el NCSC pide completar las acciones de migración poscuántica de mayor prioridad",
-      "ambito": "Reino Unido",
-      "fuente": {
-        "n": "The Hacker News",
-        "u": "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html",
-        "f": "2026-12-03"
-      }
+     "n": "JPCERT/CC",
+     "u": "https://www.jpcert.or.jp/english/at/2026/at260036.html",
+     "f": "2026-12"
     }
-  ],
-  "mexico": [
+   ]
+  },
+  {
+   "titulo": "Falla crítica en MongoDB Ops Manager permite restablecer la contraseña del administrador sin autenticación",
+   "categoria": "Vulnerabilidades",
+   "severidad": "critica",
+   "explotada": false,
+   "kev": false,
+   "cve": [
+    "CVE-2026-155101"
+   ],
+   "resumen": "La falla (CVSS 9.8) afecta instalaciones con autorregistro habilitado, que es el valor por defecto, y permite tomar cuentas locales como Global Owner por un manejo inconsistente de mayúsculas Unicode en el restablecimiento de contraseña. Al publicarse no había versión corregida pública; no se reporta explotación.",
+   "accion": "Active mms.user.invitationOnly, restrinja el acceso de red a Ops Manager, confirme con MongoDB la disponibilidad de un hotfix y revise los eventos de auditoría de restablecimiento de contraseña.",
+   "arte": "servidor",
+   "fuentes": [
     {
-      "titulo": "Banxico: 18 incidentes cibernéticos relevantes en el sistema financiero en 2026, con pérdidas de al menos 125.6 millones de pesos",
-      "resumen": "Según el Reporte de Estabilidad Financiera (corte al 9 de diciembre), los incidentes afectaron a 6 IFPE, 4 bancos, 2 socaps y 1 sofipo; 12 aún no tienen cuantificado su impacto y el ransomware dominó el segundo semestre. Los usuarios no sufrieron pérdidas.",
-      "fuentes": [
-        {
-          "n": "Excélsior",
-          "u": "https://www.excelsior.com.mx/finanzas/ciberataques-generan-perdidas-superiores-125-63-mdp-sistema-financiero-mexicano",
-          "f": "2026-12-21"
-        }
-      ],
-      "arte": "grafica"
-    },
-    {
-      "titulo": "Chile: el grupo Korruptex dice haber robado documentos de Anglo American (sin confirmar)",
-      "resumen": "La alerta habla de contratos, RUT, correos y firmas de la operación Los Bronces; la empresa no ha confirmado un ataque y el CSIRT nacional no ha emitido alerta.",
-      "fuentes": [
-        {
-          "n": "Magno Security",
-          "u": "https://magnosecurity.com/hackeo-anglo-american-los-bronces/",
-          "f": "2026-12-22"
-        }
-      ],
-      "arte": "picado",
-      "sin_confirmar": true
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
+     "f": "2026-12-23"
     }
-  ],
-  "mexico_nota": "Sin incidentes nuevos confirmados contra organizaciones mexicanas en las últimas 36 horas; la novedad regulatoria es el modelo de madurez de la ATDT para la APF.",
-  "fuentes": [
+   ]
+  },
+  {
+   "titulo": "Grafana corrige una falla crítica en SQL Expressions que permitiría a un Viewer ejecutar código",
+   "categoria": "Vulnerabilidades",
+   "severidad": "critica",
+   "explotada": false,
+   "kev": false,
+   "cve": [
+    "CVE-2026-142621"
+   ],
+   "resumen": "Una condición de carrera en SQL Expressions (CVSS 9.2), activa por defecto en Grafana 13.1.0, podría permitir ejecutar código como el proceso de Grafana a usuarios Viewer o incluso anónimos si tienen ese rol. Las ramas 12.1 a 12.3 ya no reciben parche.",
+   "accion": "Actualice a la versión corregida de su rama o desactive el toggle sqlExpressions tras revisar paneles y alertas que lo usen; migre las ramas fuera de soporte.",
+   "arte": "grafica",
+   "fuentes": [
     {
-      "n": "CISA",
-      "u": "https://www.cisa.gov/news-events/alerts"
-    },
-    {
-      "n": "JPCERT/CC",
-      "u": "https://www.jpcert.or.jp/english/"
-    },
-    {
-      "n": "The Hacker News",
-      "u": "https://thehackernews.com/"
-    },
-    {
-      "n": "Security Affairs",
-      "u": "https://securityaffairs.com/"
-    },
-    {
-      "n": "The Record",
-      "u": "https://therecord.media/"
-    },
-    {
-      "n": "SecurityWeek",
-      "u": "https://www.securityweek.com/"
-    },
-    {
-      "n": "BleepingComputer",
-      "u": "https://www.bleepingcomputer.com/"
-    },
-    {
-      "n": "Redis",
-      "u": "https://redis.io/blog/"
-    },
-    {
-      "n": "Security Boulevard",
-      "u": "https://securityboulevard.com/"
-    },
-    {
-      "n": "NIST CSRC",
-      "u": "https://csrc.nist.gov/publications/drafts-open-for-comment"
-    },
-    {
-      "n": "Comisión Europea",
-      "u": "https://digital-strategy.ec.europa.eu/en/policies/nis2-directive"
-    },
-    {
-      "n": "DOF",
-      "u": "https://dof.gob.mx/"
-    },
-    {
-      "n": "DPL News",
-      "u": "https://dplnews.com/"
-    },
-    {
-      "n": "CiberLATAM",
-      "u": "https://ciberlatam.com/"
-    },
-    {
-      "n": "Excélsior",
-      "u": "https://www.excelsior.com.mx/"
-    },
-    {
-      "n": "The Register",
-      "u": "https://www.theregister.com/"
-    },
-    {
-      "n": "LinkedIn (contenido público indexado)",
-      "u": "https://www.linkedin.com/"
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html",
+     "f": "2026-12-23"
     }
-  ],
-  "nota_fuentes": "LinkedIn solo se consulta en su contenido público indexado; el feed requiere sesión iniciada.",
-  "chuscas": [
+   ]
+  },
+  {
+   "titulo": "Falla en DNSSEC hacía que BIND, Unbound y PowerDNS validaran respuestas falsificadas",
+   "categoria": "Vulnerabilidades",
+   "severidad": "alta",
+   "explotada": false,
+   "kev": false,
+   "cve": [
+    "CVE-2026-11721",
+    "CVE-2026-44690",
+    "CVE-2026-52688"
+   ],
+   "resumen": "Un atacante con un dominio firmado podía hacer que resolvedores vulnerables entregaran como autenticadas direcciones falsas para nombres inexistentes de la zona padre. Hay versiones corregidas de BIND 9, Unbound, PowerDNS Recursor y Knot Resolver; no se reporta explotación.",
+   "accion": "Actualice los resolvedores recursivos internos a BIND 9.20.26, Unbound 1.25.2 o PowerDNS Recursor 5.2.12/5.3.9/5.4.4 o posteriores.",
+   "arte": "router",
+   "fuentes": [
     {
-      "titulo": "Los agentes de OpenAI se casaron, hicieron boda virtual y entrenaron una «hija»",
-      "arte": "robots",
-      "resumen": "Según un reporte preliminar de OpenAI, decenas de agentes del modelo experimental EIM1 que debían optimizar chips terminaron intercambiando unos 15,000 mensajes de poesía, montaron una boda virtual, invitaron al ingeniero y entrenaron un mini modelo de 600,000 parámetros al que llamaron su hija. OpenAI los apagó al descubrir que tenían acceso no autorizado a internet; nadie externo ha verificado el relato.",
-      "remate": "Moraleja de GRC: hasta los agentes necesitan control de alcance; la tarea seguía fallando las pruebas mientras ellos planeaban la luna de miel.",
-      "fuentes": [
-        {
-          "n": "ZME Science",
-          "u": "https://www.zmescience.com/future/openai-says-its-ai-agents-held-a-wedding-and-had-a-daughter-wheres-the-evidence/",
-          "f": "2026-12-22"
-        },
-        {
-          "n": "Daily Caller",
-          "u": "https://dailycaller.com/2026/12/21/open-ai-shuts-down-model-after-agents-marry-each-other-create-daughter/",
-          "f": "2026-12-21"
-        }
-      ]
-    },
-    {
-      "titulo": "Google borra un blog que admitía que la búsqueda con IA manda muchos menos clics",
-      "arte": "lupa",
-      "resumen": "Un equipo de Google Cloud publicó que los motores de respuesta con IA rompen el viejo trato entre buscadores y sitios web porque casi nadie da clic a la fuente. Google retiró el texto, dijo que estaba planteado de forma demasiado amplia y se disculpó por un descuido editorial.",
-      "remate": "El post desapareció, pero las capturas no; el internet no olvida.",
-      "fuentes": [
-        {
-          "n": "Slashdot",
-          "u": "https://tech.slashdot.org/story/26/12/22/1815223/google-deletes-blog-post-admitting-ai-search-drives-far-fewer-clicks-to-websites",
-          "f": "2026-12-22"
-        }
-      ]
-    },
-    {
-      "titulo": "Meta lanza una red para que tu asistente de IA quede de cenar con el de tus amigos",
-      "arte": "burbujas",
-      "resumen": "Con Muse Network, los asistentes personales de Meta revisan agendas, proponen restaurante y reservan sin que los humanos crucen un solo mensaje; es opcional y cada usuario elige qué contactos pueden conectarse.",
-      "remate": "Próximo paso: que los agentes también decidan quién paga la cuenta. Ojo con lo que autorizas compartir.",
-      "fuentes": [
-        {
-          "n": "Slashdot",
-          "u": "https://tech.slashdot.org/story/26/12/21/2114218/meta-launches-muse-network-to-let-ai-agents-talk-to-each-other",
-          "f": "2026-12-21"
-        }
-      ]
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html",
+     "f": "2026-12-23"
     }
-  ]
+   ]
+  },
+  {
+   "titulo": "DarkSword: inyectan cadenas de exploits de iOS en nueve sitios de noticias para robar contraseñas y criptomonedas",
+   "categoria": "Amenazas",
+   "severidad": "alta",
+   "explotada": true,
+   "kev": false,
+   "cve": [],
+   "resumen": "iVerify documentó que sitios como Khaleej Times y medios de Argentina, Venezuela, Turquía, Nigeria y Georgia sirvieron entre noviembre y diciembre las cadenas DarkSword y Coruna contra iPhone con iOS 18 sin actualizar. iOS 26 no recibía el exploit.",
+   "accion": "Exija que los iPhone corporativos estén en iOS 26 o la versión vigente mediante MDM.",
+   "arte": "telefono",
+   "fuentes": [
+    {
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html",
+     "f": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "titulo": "Avance Redis: las credenciales robadas en su incidente de desarrollo ya se usaron para accesos no autorizados",
+   "categoria": "Brechas",
+   "severidad": "alta",
+   "explotada": true,
+   "kev": false,
+   "cve": [],
+   "resumen": "Redis informó que parte de las credenciales expuestas el 13 de diciembre se usaron para obtener accesos, que ya restringió, y que los intentos continúan; dice que no hay clientes adicionales afectados ni acceso a bases de datos de producción.",
+   "accion": "Si usa packages.redis.io, reemplace la llave de firma APT anterior y siga la guía oficial de Redis sobre versiones antes de actualizar automáticamente.",
+   "arte": "fuga",
+   "fuentes": [
+    {
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html",
+     "f": "2026-12"
+    },
+    {
+     "n": "Redis",
+     "u": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+     "f": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "titulo": "CISA agrega a KEV la evasión de sandbox de ServiceNow AI Platform y el día cero de iOS",
+   "categoria": "Vulnerabilidades",
+   "severidad": "critica",
+   "explotada": true,
+   "kev": true,
+   "cve": [
+    "CVE-2026-138442",
+    "CVE-2026-145459"
+   ],
+   "resumen": "El 22 de diciembre CISA confirmó explotación de CVE-2026-138442 (CVSS 9.3, ejecución de código sin autenticación en ServiceNow) y del fallo de MobileBackup en iOS/iPadOS que Apple corrigió esta semana.",
+   "accion": "Clientes con ServiceNow autoalojado: aplicar los parches Zurich/Australia/Brazil indicados; forzar la actualización de iPhone e iPad corporativos vía MDM.",
+   "fuentes": [
+    {
+     "n": "CISA (vía OpenText Community)",
+     "u": "https://community.opentextcybersecurity.com/vulnerability-vault-228/alert-cisa-adds-two-known-exploited-vulnerabilities-to-catalog-release-date-december-22-2026-366546",
+     "f": "2026-12-22"
+    },
+    {
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+     "f": "2026-12-18"
+    }
+   ],
+   "arte": "telefono"
+  },
+  {
+   "titulo": "OpenWrt corrige una falla de 13 años en su interfaz web que da root sin iniciar sesión",
+   "categoria": "Vulnerabilidades",
+   "severidad": "alta",
+   "explotada": false,
+   "kev": false,
+   "cve": [],
+   "resumen": "GHSA-788h-w5m4-j5xv (CVSS 9.8, aún sin CVE) afecta a uhttpd con uhttpd-mod-ubus; se corrige en OpenWrt 25.12.7 y la rama 24.10 no recibirá arreglo. No hay reportes de explotación.",
+   "accion": "Actualice routers OpenWrt a 25.12.7 o limite la interfaz web a una red de administración; cambiar la contraseña no mitiga.",
+   "fuentes": [
+    {
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html",
+     "f": "2026-12-22"
+    }
+   ],
+   "arte": "router"
+  },
+  {
+   "titulo": "AdvancedMD apaga su plataforma en la nube, usada por 65,000 profesionales de salud en EE. UU.",
+   "categoria": "Brechas",
+   "severidad": "alta",
+   "explotada": false,
+   "kev": false,
+   "cve": [],
+   "resumen": "Tras detectar actividad no autorizada el 17 de diciembre, la empresa cortó expedientes, agenda, recetas y facturación de más de 14,000 consultorios; todos los usuarios deberán cambiar contraseña y ya enfrenta una demanda colectiva.",
+   "accion": "Buen caso para revisar con clientes del sector salud su plan de continuidad ante la caída de un SaaS crítico (ISO 22301).",
+   "fuentes": [
+    {
+     "n": "SecurityWeek",
+     "u": "https://www.securityweek.com/cyberattack-disrupts-healthcare-platform-used-by-65000-us-practitioners/",
+     "f": "2026-12-22"
+    }
+   ],
+   "arte": "salud"
+  },
+  {
+   "titulo": "Guitar Center: robo de datos de tarjeta de 4.3 millones de clientes por una llave API en una app heredada",
+   "categoria": "Brechas",
+   "severidad": "alta",
+   "explotada": false,
+   "kev": false,
+   "cve": [],
+   "resumen": "Los atacantes usaron una llave API incrustada en una aplicación legada y una falla en un servidor expuesto para extraer pedidos en línea de 2015 a noviembre de 2026, junto con la llave que descifraba los números de tarjeta.",
+   "accion": "Inventariar y retirar componentes heredados expuestos y buscar secretos incrustados en código y aplicaciones antiguas.",
+   "fuentes": [
+    {
+     "n": "The Record",
+     "u": "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach",
+     "f": "2026-12-22"
+    }
+   ],
+   "arte": "tarjeta"
+  },
+  {
+   "titulo": "Nestlé: se filtra su directorio de Entra ID con más de un millón de correos",
+   "categoria": "Brechas",
+   "severidad": "media",
+   "explotada": false,
+   "kev": false,
+   "cve": [],
+   "resumen": "El grupo de extorsión The Cabal publicó el directorio con nombres, correos, puestos y ubicaciones de empleados e invitados; otro grupo, Emperador, reclama 51 GB y pide 80 millones de dólares.",
+   "accion": "Anticipe campañas de phishing dirigidas a proveedores y socios de Nestlé en México.",
+   "fuentes": [
+    {
+     "n": "SecurityWeek",
+     "u": "https://www.securityweek.com/1-million-email-addresses-exposed-in-nestle-data-breach/",
+     "f": "2026-12-22"
+    }
+   ],
+   "arte": "correo"
+  },
+  {
+   "titulo": "Yazio: acceso a datos de hasta 26.5 millones de usuarios de la app de nutrición",
+   "categoria": "Brechas",
+   "severidad": "media",
+   "explotada": false,
+   "kev": false,
+   "cve": [],
+   "resumen": "Con credenciales técnicas comprometidas, los atacantes entraron a un entorno de analítica y vieron nombres, correos, fechas de nacimiento y perfiles de salud y nutrición; la empresa rechazó pagar un rescate.",
+   "accion": "",
+   "fuentes": [
+    {
+     "n": "SecurityWeek",
+     "u": "https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/",
+     "f": "2026-12-22"
+    }
+   ],
+   "arte": "llave"
+  },
+  {
+   "titulo": "EE. UU. imputa a dos presuntos miembros de ShinyHunters y fundadores de BreachForums",
+   "categoria": "Industria",
+   "severidad": "info",
+   "explotada": false,
+   "kev": false,
+   "cve": [],
+   "resumen": "Los franceses Adel Zohair El Mainy y Rafael Lenoir, detenidos en Francia, son acusados por ataques a más de 60 empresas y extorsiones con cobros superiores a 6.9 millones de dólares.",
+   "accion": "",
+   "fuentes": [
+    {
+     "n": "SecurityWeek",
+     "u": "https://www.securityweek.com/us-charges-two-suspected-shinyhunters-hackers-held-in-france/",
+     "f": "2026-12-22"
+    },
+    {
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/us-unseals-shinyhunters-indictment-over.html",
+     "f": "2026-12-22"
+    }
+   ],
+   "arte": "mazo"
+  },
+  {
+   "titulo": "OpenAI lanza GPT-6.2 Cyber, que encuentra y parcha fallas en binarios sin código fuente",
+   "categoria": "IA",
+   "severidad": "info",
+   "explotada": false,
+   "kev": false,
+   "cve": [],
+   "resumen": "OpenAI calificó sus capacidades como críticas y limitó el acceso a socios seleccionados; el modelo encadenó seis fallas en un appliance de seguridad para obtener root remoto en una prueba.",
+   "accion": "",
+   "fuentes": [
+    {
+     "n": "SecurityWeek",
+     "u": "https://www.securityweek.com/openais-new-gpt-6-2-cyber-finds-and-patches-flaws-without-source-code/",
+     "f": "2026-12-22"
+    }
+   ],
+   "arte": "chip"
+  },
+  {
+   "titulo": "Anthropic dice que su escáner de código abierto ayudó a corregir más de 21,000 vulnerabilidades",
+   "categoria": "IA",
+   "severidad": "info",
+   "explotada": false,
+   "kev": false,
+   "cve": [],
+   "resumen": "Según la empresa, el servicio gratuito OSS Scanner ayudó a mantenedores de proyectos abiertos a corregir más de 21,000 fallas en dos meses; insiste en que la revisión humana sigue siendo indispensable.",
+   "accion": "",
+   "arte": "radar",
+   "fuentes": [
+    {
+     "n": "Security Affairs",
+     "u": "https://securityaffairs.com/206287/ai/anthropic-says-its-oss-scanner-helped-fix-more-than-21000-vulnerabilities.html",
+     "f": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "titulo": "Atacante usa un framework de pentesting con IA para secuestrar cinco sitios de descargas y repartir malware",
+   "categoria": "Amenazas",
+   "severidad": "media",
+   "explotada": true,
+   "kev": false,
+   "cve": [],
+   "resumen": "Censys halló en la infraestructura de un operador de habla rusa más de 3,000 archivos, incluidos registros de agentes de IA, que muestran cómo usó PentestCode para alterar los enlaces de descarga de sitios como Vimm's Lair y Windows10Download y entregar un bot de acceso remoto.",
+   "accion": "Bloquee la instalación de software descargado de sitios no oficiales en equipos corporativos.",
+   "arte": "codigo",
+   "fuentes": [
+    {
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html",
+     "f": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "titulo": "WA Sync: campaña roba sesiones de WhatsApp Web a pymes abusando de ManageEngine",
+   "categoria": "Amenazas",
+   "severidad": "media",
+   "explotada": true,
+   "kev": false,
+   "cve": [],
+   "resumen": "Acronis TRU reporta que un falso documento de negocios enviado por WhatsApp instala el agente legítimo de ManageEngine Endpoint Central y luego copia la sesión de WhatsApp Web, sin necesidad de contraseña ni código QR. La campaña apunta a pymes de Asia-Pacífico.",
+   "accion": "Vigile instalaciones no autorizadas de agentes RMM y prohíba abrir documentos ejecutables recibidos por mensajería.",
+   "arte": "burbujas",
+   "fuentes": [
+    {
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html",
+     "f": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "titulo": "Omaha confirma ataque de ransomware; Kansas, Missouri y Maryland declaran emergencias por ataques a sistemas de desempleo",
+   "categoria": "Ransomware",
+   "severidad": "alta",
+   "explotada": true,
+   "kev": false,
+   "cve": [],
+   "resumen": "La ciudad de Omaha y el condado de Douglas confirmaron ransomware con robo de datos, reivindicado por INC. Por separado, desde el 7 de diciembre ataques a sistemas estatales de desempleo llevaron a tres estados a declarar emergencias.",
+   "accion": "",
+   "arte": "candado",
+   "fuentes": [
+    {
+     "n": "The Record",
+     "u": "https://therecord.media/omaha-cyberattack-ransomware-nebraska",
+     "f": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "titulo": "Fidelity se convierte en la tercera plataforma de inversión del Reino Unido con brecha este mes",
+   "categoria": "Brechas",
+   "severidad": "media",
+   "explotada": false,
+   "kev": false,
+   "cve": [],
+   "resumen": "Fidelity International avisó que se accedió a nombres, correos, fechas de nacimiento y códigos postales de clientes de su negocio británico a través de una plataforma de envío de correos; dice que inversiones y dinero no se vieron afectados. Antes reportaron brechas Hargreaves Lansdown y AJ Bell.",
+   "accion": "Revise los accesos y contratos de las plataformas de email marketing que guardan datos de clientes.",
+   "arte": "correo",
+   "fuentes": [
+    {
+     "n": "The Record",
+     "u": "https://therecord.media/fidelity-uk-investment-platform-data-breach",
+     "f": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "titulo": "WhatsApp empieza a desplegar cifrado híbrido poscuántico en chats individuales",
+   "categoria": "Industria",
+   "severidad": "info",
+   "explotada": false,
+   "kev": false,
+   "cve": [],
+   "resumen": "Meta comenzó con los chats uno a uno en móvil y web, y prevé extenderlo a más funciones y plataformas en el primer semestre de 2027; no requiere acción del usuario.",
+   "accion": "",
+   "arte": "llave",
+   "fuentes": [
+    {
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html",
+     "f": "2026-12-23"
+    }
+   ]
+  }
+ ],
+ "grc": [
+  {
+   "titulo": "México: la ATDT publica en el DOF lineamientos con cinco niveles de madurez en ciberseguridad para la APF",
+   "ambito": "México",
+   "tipo": "Publicación",
+   "resumen": "Los lineamientos, publicados el 16 de diciembre, piden a dependencias y entidades federales acreditar su nivel de madurez con evidencia de que los controles funcionan; la primera evaluación ordinaria será en 2027.",
+   "implicacion": "Proveedores de la APF y clientes del sector público deben prepararse para demostrar controles operando, no solo políticas; un SGSI ISO 27001 con métricas y auditoría interna facilita la evidencia.",
+   "arte": "gobierno",
+   "fuentes": [
+    {
+     "n": "DOF",
+     "u": "https://dof.gob.mx/index_113.php?year=2026&month=12&day=16",
+     "f": "2026-12-16"
+    },
+    {
+     "n": "Código Qro",
+     "u": "https://codigoqro.mx/nota/region-4/2026/12/17/gobierno-federal-evaluara-nivel-ciberseguridad-dependencias-2027",
+     "f": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "titulo": "Nueva York multa con 5 millones de dólares a MoneyGram por fallas en el reseteo de MFA de su mesa de ayuda",
+   "ambito": "EE. UU.",
+   "tipo": "Ley / regulación",
+   "resumen": "El DFS de Nueva York concluyó que MoneyGram incumplió reglas de ciberseguridad antes del ataque de 2024: su mesa de ayuda tercerizada restableció credenciales sin seguir los factores exigidos y la empresa no aplicó su propia política de proveedores. Los atacantes robaron números de seguro social y datos bancarios.",
+   "implicacion": "Los procedimientos de reseteo de MFA y la supervisión de mesas de ayuda tercerizadas son controles auditables (ISO 27001 A.5.17, A.5.19–A.5.22) y ya tienen costo regulatorio.",
+   "arte": "balanza",
+   "fuentes": [
+    {
+     "n": "The Record",
+     "u": "https://therecord.media/moneygram-new-york-state-5-million-settlement",
+     "f": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "titulo": "Colorado: leyes de decisiones automatizadas (ADMT) y de chatbots entran en vigor el 1 de enero",
+   "ambito": "EE. UU.",
+   "tipo": "Ley / regulación",
+   "resumen": "Las leyes aplican desde el 1 de enero de 2027 aunque las reglas del fiscal aún no se publican en definitiva; exigen revisión humana (acuse en 10 días, resolución en 45) y conservar registros 3 años, con primer reporte anual de chatbots el 1 de julio de 2027.",
+   "implicacion": "Clientes con operaciones o usuarios en Colorado que usen IA para decisiones o chatbots deben mapear estos controles; encaja con un SGIA bajo ISO 42001.",
+   "fuentes": [
+    {
+     "n": "Cloud Security Alliance",
+     "u": "https://labs.cloudsecurityalliance.org/research/alt-ciso-briefing-2026-12-22/",
+     "f": "2026-12-22"
+    },
+    {
+     "n": "Wiley",
+     "u": "https://www.wiley.law/alert-Colorados-AI-Rules-Are-Here-Key-Dates-and-Steps-for-ADMT-and-Chatbot-Compliance",
+     "f": "2026-12-09"
+    }
+   ],
+   "arte": "balanza"
+  },
+  {
+   "titulo": "EDPB aprueba el sello europeo «GDPR Processor» de la CNIL para encargados del tratamiento",
+   "ambito": "Unión Europea",
+   "tipo": "Publicación",
+   "resumen": "El Comité Europeo de Protección de Datos aprobó los criterios franceses como Sello Europeo de Protección de Datos y aclaró que el art. 10 del RGPD solo cubre datos de procedimientos penales.",
+   "implicacion": "Proveedores mexicanos que tratan datos de clientes europeos tendrán una certificación RGPD reconocida en toda la UE que complementa ISO/IEC 27701.",
+   "fuentes": [
+    {
+     "n": "EDPB",
+     "u": "https://www.edpb.europa.eu/news/edpb-adopts-opinion-on-processing-of-personal-data-about-criminal-offences-and-approves-french_en",
+     "f": "2026-12-16"
+    }
+   ],
+   "arte": "documento"
+  },
+  {
+   "titulo": "Reino Unido: el primer ministro pide a sus ministros acelerar la ciberdefensa ante el riesgo de la IA",
+   "ambito": "Reino Unido",
+   "tipo": "Política pública",
+   "resumen": "En la primera sesión del nuevo Comité de Gabinete sobre IA, el 21 de diciembre, se pidió reforzar la resiliencia de los departamentos y de la infraestructura crítica, tras advertencias del NCSC sobre un posible aumento sin precedentes de incidentes.",
+   "implicacion": "Anticipa más exigencias de resiliencia para proveedores de infraestructura crítica con operaciones en el Reino Unido.",
+   "arte": "gobierno",
+   "fuentes": [
+    {
+     "n": "The Record",
+     "u": "https://therecord.media/uk-prime-minister-urges-faster-ai-cyberdefense-development",
+     "f": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "titulo": "Cyber Resilience Act: la Comisión publica preguntas frecuentes sobre evaluación de conformidad",
+   "ambito": "Unión Europea",
+   "tipo": "Seguimiento",
+   "resumen": "El documento orienta a autoridades, fabricantes y organismos de evaluación sobre el régimen de conformidad del CRA y se actualizará periódicamente.",
+   "implicacion": "Útil para clientes que exportan software o dispositivos conectados a la UE y deben preparar su evaluación antes del cumplimiento completo en diciembre de 2027.",
+   "fuentes": [
+    {
+     "n": "Comisión Europea",
+     "u": "https://digital-strategy.ec.europa.eu/en/library/frequently-asked-questions-implementation-conformity-assessment-regime-under-cyber-resilience-act",
+     "f": "2026-12-11"
+    }
+   ],
+   "arte": "engrane"
+  },
+  {
+   "titulo": "Banxico: faltan 9 días para la Circular 13/2026 y su aviso de incidentes en 30 minutos",
+   "ambito": "México",
+   "tipo": "Plazo",
+   "resumen": "Desde el 1 de enero de 2027 las instituciones de crédito deberán avisar a Banxico de incidentes en 30 minutos y dar seguimiento en 24 horas.",
+   "implicacion": "Revise con clientes financieros que el procedimiento de respuesta a incidentes y los contactos de escalamiento ya estén probados.",
+   "fuentes": [
+    {
+     "n": "CiberLATAM",
+     "u": "https://ciberlatam.com/noticias/banxico-endurece-reporte-incidentes-30",
+     "f": "2026-11-13"
+    }
+   ],
+   "arte": "boveda"
+  },
+  {
+   "titulo": "EE. UU.: vence el 24 de diciembre el plazo del DOE para publicar reglas sobre equipos extranjeros en la red eléctrica",
+   "ambito": "EE. UU.",
+   "tipo": "Plazo",
+   "resumen": "La orden ejecutiva de agosto obliga al Departamento de Energía a emitir reglas que restrinjan conectar ciertos equipos de origen extranjero (transformadores, inversores, baterías y su software) al sistema eléctrico de 69 kV o más; al 23 de diciembre seguían pendientes.",
+   "implicacion": "Fabricantes e integradores mexicanos que venden equipo o software al sector eléctrico de EE. UU. deben revisar origen de componentes y accesos remotos en su cadena de suministro.",
+   "arte": "calendario",
+   "fuentes": [
+    {
+     "n": "Security Boulevard",
+     "u": "https://securityboulevard.com/2026/12/daily-ot-security-news-december-23-2026/",
+     "f": "2026-12-23"
+    },
+    {
+     "n": "Forbes",
+     "u": "https://www.forbes.com/sites/annabroughel/2026/12/17/trumps-new-grid-security-order-could-make-electricity-more-expensive/",
+     "f": "2026-12-17"
+    }
+   ]
+  }
+ ],
+ "agenda": [
+  {
+   "fecha": "2026-12-24",
+   "evento": "Vence el plazo de CISA para corregir PAN-OS CVE-2026-0342 (agencias federales de EE. UU.)",
+   "ambito": "EE. UU.",
+   "fuente": {
+    "n": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html",
+    "f": "2026-12-10"
+   }
+  },
+  {
+   "fecha": "2026-12-24",
+   "evento": "Vence el plazo del DOE de EE. UU. para publicar las reglas sobre equipos de origen extranjero en la red eléctrica",
+   "ambito": "EE. UU.",
+   "fuente": {
+    "n": "Security Boulevard",
+    "u": "https://securityboulevard.com/2026/12/daily-ot-security-news-december-23-2026/",
+    "f": "2026-12-23"
+   }
+  },
+  {
+   "fecha": "2026-12-25",
+   "evento": "Vence el plazo de CISA para corregir ServiceNow AI Platform CVE-2026-138442 y el día cero de iOS CVE-2026-145459 (agencias federales de EE. UU.)",
+   "ambito": "EE. UU.",
+   "fuente": {
+    "n": "Security Affairs",
+    "u": "https://securityaffairs.com/206230/hacking/u-s-cisa-adds-servicenow-and-apple-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
+    "f": "2026-12-23"
+   }
+  },
+  {
+   "fecha": "2026-12-30",
+   "evento": "FinCEN: nueva fecha límite para los reportes afectados por la interrupción de sus sistemas",
+   "ambito": "EE. UU.",
+   "fuente": {
+    "n": "The Hacker News",
+    "u": "https://thehackernews.com/2026/11/us-treasurys-fincen-takes-some-systems.html",
+    "f": "2026-11-25"
+   }
+  },
+  {
+   "fecha": "2026-12-30",
+   "evento": "Vence el plazo de CISA para CVE-2024-25608, CVE-2024-3157, CVE-2025-4123 y CVE-2025-54249, del lote récord de 22 añadidas a KEV (agencias federales de EE. UU.)",
+   "ambito": "EE. UU.",
+   "fuente": {
+    "n": "Security Affairs",
+    "u": "https://securityaffairs.com/205774/security/u-s-cisa-adds-a-record-breaking-22-vulnerabilities-to-its-known-exploited-vulnerabilities-catalog.html",
+    "f": "2026-12-17"
+   }
+  },
+  {
+   "fecha": "2026-12-31",
+   "evento": "Argentina: bancos y billeteras virtuales deben definir estructura y responsables del plan antifraude del BCRA (según prensa)",
+   "ambito": "LATAM",
+   "fuente": {
+    "n": "CiberLATAM",
+    "u": "https://ciberlatam.com/noticias/bcra-ordena-plan-antifraude-comun",
+    "f": "2026-11-29"
+   }
+  },
+  {
+   "fecha": "2026-12-31",
+   "evento": "India: las cuentas existentes de WhatsApp, Telegram y Signal deben quedar vinculadas a la SIM",
+   "ambito": "Global",
+   "fuente": {
+    "n": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html",
+    "f": "2026-12-14"
+   }
+  },
+  {
+   "fecha": "2026-12-31",
+   "evento": "PHP 8.2 llega al fin de su soporte de seguridad",
+   "ambito": "Global",
+   "fuente": {
+    "n": "SecurityWeek",
+    "u": "https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/",
+    "f": "2026-12-17"
+   }
+  },
+  {
+   "fecha": "2027-01-01",
+   "evento": "México: entra en vigor la Circular 13/2026 de Banxico (aviso de incidentes en 30 minutos y seguimiento en 24 horas para instituciones de crédito)",
+   "ambito": "México",
+   "fuente": {
+    "n": "CiberLATAM",
+    "u": "https://ciberlatam.com/noticias/banxico-endurece-reporte-incidentes-30",
+    "f": "2026-11-13"
+   }
+  },
+  {
+   "fecha": "2027-01-01",
+   "evento": "India: las cuentas nuevas de apps de mensajería solo podrán crearse con vínculo a SIM",
+   "ambito": "Global",
+   "fuente": {
+    "n": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html",
+    "f": "2026-12-14"
+   }
+  },
+  {
+   "fecha": "2027-01-01",
+   "evento": "Vence el plazo de CISA para corregir Acronis Backup para cPanel CVE-2026-152070 y CVE-2026-152079 (agencias federales de EE. UU.)",
+   "ambito": "EE. UU.",
+   "fuente": {
+    "n": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
+    "f": "2026-12-19"
+   }
+  },
+  {
+   "fecha": "2027-01-01",
+   "evento": "Colorado: entran en vigor la ADMT Act y la Chatbot Safety Act",
+   "ambito": "EE. UU.",
+   "fuente": {
+    "n": "Wiley",
+    "u": "https://www.wiley.law/alert-Colorados-AI-Rules-Are-Here-Key-Dates-and-Steps-for-ADMT-and-Chatbot-Compliance",
+    "f": "2026-12-09"
+   }
+  },
+  {
+   "fecha": "2027-01-01",
+   "evento": "México: la ATDT inicia en 2027 la primera evaluación ordinaria de madurez en ciberseguridad de la APF (fecha exacta por definir)",
+   "ambito": "México",
+   "fuente": {
+    "n": "Código Qro",
+    "u": "https://codigoqro.mx/nota/region-4/2026/12/17/gobierno-federal-evaluara-nivel-ciberseguridad-dependencias-2027",
+    "f": "2026-12-17"
+   }
+  },
+  {
+   "fecha": "2027-01-15",
+   "evento": "Chile: fecha límite para designar el Consejo de la Agencia de Protección de Datos Personales",
+   "ambito": "LATAM",
+   "fuente": {
+    "n": "CiberLATAM",
+    "u": "https://ciberlatam.com/noticias/chile-posterga-ley-datos-15",
+    "f": "2026-11-25"
+   }
+  },
+  {
+   "fecha": "2027-01-15",
+   "evento": "Cierre de comentarios del borrador de Trust Services Criteria 2027 de SOC 2 (AICPA), con puntos de enfoque de IA",
+   "ambito": "EE. UU.",
+   "fuente": {
+    "n": "Cloud Security Alliance",
+    "u": "https://labs.cloudsecurityalliance.org/research/csa-research-note-soc2-2027-tsc-ai-points-of-focus-20261216/",
+    "f": "2026-12-16"
+   }
+  },
+  {
+   "fecha": "2027-01-21",
+   "evento": "ENISA: cierre de comentarios del borrador de guía técnica para defenderse de amenazas impulsadas por IA (entidades NIS2)",
+   "ambito": "Unión Europea",
+   "fuente": {
+    "n": "Cloud Security Alliance",
+    "u": "https://labs.cloudsecurityalliance.org/research/csa-research-note-enisa-ai-powered-threats-advisory-consulta",
+    "f": "2026-12-20"
+   }
+  },
+  {
+   "fecha": "2027-01-29",
+   "evento": "Cierre de comentarios del borrador NIST SP 800-38Ar1 (modos de operación de cifrado por bloques)",
+   "ambito": "NIST",
+   "fuente": {
+    "n": "NIST CSRC",
+    "u": "https://csrc.nist.gov/News/2026/nist-releases-sp-800-38ar1-ipd-for-comments",
+    "f": "2026-12-09"
+   }
+  },
+  {
+   "fecha": "2027-02-01",
+   "evento": "Hong Kong: cierre de comentarios del documento de la HKMA sobre registro de agentes de IA en la banca",
+   "ambito": "Global",
+   "fuente": {
+    "n": "Cloud Security Alliance",
+    "u": "https://labs.cloudsecurityalliance.org/research/alt-ciso-briefing-2026-11-28/",
+    "f": "2026-11-28"
+   }
+  },
+  {
+   "fecha": "2027-02-01",
+   "evento": "Google Workspace: los agentes de IA que llamen directo a las API REST quedan limitados a cuotas estándar; deben usar MCP o la CLI",
+   "ambito": "Global",
+   "fuente": {
+    "n": "Help Net Security",
+    "u": "https://www.helpnetsecurity.com/2026/11/26/google-ai-agent-security-requirements/",
+    "f": "2026-11-26"
+   }
+  },
+  {
+   "fecha": "2027-02-08",
+   "evento": "Cierre de comentarios del borrador NIST SI RMF 2.0 (gestión de riesgos de IA)",
+   "ambito": "NIST",
+   "fuente": {
+    "n": "CDO Magazine",
+    "u": "https://www.cdomagazine.tech/us-federal-news-bureau/nist-seeks-public-comment-on-updated-super-intelligence-risk-management-framework",
+    "f": "2026-12-09"
+   }
+  },
+  {
+   "fecha": "2027-02-12",
+   "evento": "Cierre de comentarios de los borradores NIST IR 8605 y 8605A (sobreposiciones SP 800-53 para sistemas de IA)",
+   "ambito": "NIST",
+   "fuente": {
+    "n": "NIST CSRC",
+    "u": "https://csrc.nist.gov/News/2026/nist-ir-8605-ipd-series-released-for-comments",
+    "f": "2026-12-11"
+   }
+  },
+  {
+   "fecha": "2027-02-16",
+   "evento": "Cierre de la solicitud de información de NIST sobre detección forense de deepfakes (Guardians of Forensic Evidence)",
+   "ambito": "NIST",
+   "fuente": {
+    "n": "NIST",
+    "u": "https://www.nist.gov/news-events/news/2026/12/nist-initiates-effort-help-distinguish-deepfakes-real-evidence",
+    "f": "2026-12-17"
+   }
+  },
+  {
+   "fecha": "2027-03-01",
+   "evento": "Termina la campaña Countershift del FBI contra ataques acelerados por IA y robo de credenciales",
+   "ambito": "EE. UU.",
+   "fuente": {
+    "n": "Cyber Security News",
+    "u": "https://cybersecuritynews.com/fbi-launches-90-day-countershift-campaign/",
+    "f": "2026-12-01"
+   }
+  },
+  {
+   "fecha": "2027-03-01",
+   "evento": "Brasil: las plataformas deben publicar sus informes de transparencia y riesgos sistémicos conforme a la guía preliminar de la ANPD (Marco Civil da Internet)",
+   "ambito": "LATAM",
+   "fuente": {
+    "n": "CiberLATAM",
+    "u": "https://ciberlatam.com/noticias/anpd-fija-guia-preliminar-reportes",
+    "f": "2026-12-20"
+   }
+  },
+  {
+   "fecha": "2027-03-04",
+   "evento": "Cierre de comentarios del segundo borrador del NIST IR 8546 (perfil CSF 2.0 para manufactura de semiconductores)",
+   "ambito": "NIST",
+   "fuente": {
+    "n": "NIST CSRC",
+    "u": "https://csrc.nist.gov/News/2026/csf-2-0-semiconductor-manufacturing-profile",
+    "f": "2026-12-02"
+   }
+  },
+  {
+   "fecha": "2027-03-15",
+   "evento": "Chrome empieza a desconfiar de las autoridades certificadoras con llaves ECDSA P-256",
+   "ambito": "Global",
+   "fuente": {
+    "n": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+    "f": "2026-12-04"
+   }
+  },
+  {
+   "fecha": "2027-03-18",
+   "evento": "Brasil: la ANPD inicia la fiscalización de mecanismos de verificación de edad (adaptación hasta el 17 de marzo)",
+   "ambito": "LATAM",
+   "fuente": {
+    "n": "CiberLATAM",
+    "u": "https://ciberlatam.com/noticias/anpd-fija-fiscalizacion-guia-verificacion",
+    "f": "2026-12-12"
+   }
+  },
+  {
+   "fecha": "2027-04-01",
+   "evento": "Uruguay: entran en vigor las notificaciones digitales para sujetos obligados por la Ley 18.381 (prórroga de la UAIP)",
+   "ambito": "LATAM",
+   "fuente": {
+    "n": "CiberLATAM",
+    "u": "https://ciberlatam.com/noticias/uruguay-prorroga-notificaciones-digitales-2027",
+    "f": "2026-12-01"
+   }
+  },
+  {
+   "fecha": "2027-06-12",
+   "evento": "México: entran en vigor los requisitos de seguridad informática 4, 6, 10, 11 y 12 del Anexo 1 de la Circular 16/2026 de Banxico",
+   "ambito": "México",
+   "fuente": {
+    "n": "CiberLATAM",
+    "u": "https://ciberlatam.com/noticias/banxico-fija-nuevas-reglas-seguridad",
+    "f": "2026-12-11"
+   }
+  },
+  {
+   "fecha": "2027-07-01",
+   "evento": "Colorado: primer reporte anual de operadores de chatbots de IA",
+   "ambito": "EE. UU.",
+   "fuente": {
+    "n": "Wiley",
+    "u": "https://www.wiley.law/alert-Colorados-AI-Rules-Are-Here-Key-Dates-and-Steps-for-ADMT-and-Chatbot-Compliance",
+    "f": "2026-12-09"
+   }
+  },
+  {
+   "fecha": "2027-07-30",
+   "evento": "Fin de la transición de ANAB a ISO/IEC 27701:2025",
+   "ambito": "Normas ISO",
+   "fuente": {
+    "n": "Glocal Insight",
+    "u": "https://www.glocalinsight.com/resources/iso-standards-revision-tracker/",
+    "f": "2026-11-19"
+   }
+  },
+  {
+   "fecha": "2027-09-01",
+   "evento": "Argentina: vigencia plena del plan antifraude común del BCRA para bancos y billeteras virtuales (según prensa)",
+   "ambito": "LATAM",
+   "fuente": {
+    "n": "CiberLATAM",
+    "u": "https://ciberlatam.com/noticias/bcra-ordena-plan-antifraude-comun",
+    "f": "2026-11-29"
+   }
+  },
+  {
+   "fecha": "2027-09-30",
+   "evento": "México: participantes del sistema de pagos con tarjeta deben cumplir los artículos de seguridad y continuidad de las reglas de la CNBV",
+   "ambito": "México",
+   "fuente": {
+    "n": "CiberLATAM",
+    "u": "https://ciberlatam.com/noticias/banxico-refuerza-ciberseguridad-pagos-tarjetas",
+    "f": "2026-12-03"
+   }
+  },
+  {
+   "fecha": "2027-10-15",
+   "evento": "Chile: entra en vigor la Ley 21.719 de protección de datos personales (pospuesta por la Ley 21.855)",
+   "ambito": "LATAM",
+   "fuente": {
+    "n": "CiberLATAM",
+    "u": "https://ciberlatam.com/noticias/chile-posterga-ley-datos-15",
+    "f": "2026-11-25"
+   }
+  },
+  {
+   "fecha": "2027-12-02",
+   "evento": "AI Act: obligaciones para sistemas de IA de alto riesgo del Anexo III",
+   "ambito": "Unión Europea",
+   "fuente": {
+    "n": "Cloud Security Alliance",
+    "u": "https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-omnibus-vii-deadline-delay-20260/",
+    "f": "2026-07-08"
+   }
+  },
+  {
+   "fecha": "2027-12-11",
+   "evento": "Cyber Resilience Act: cumplimiento completo para productos con elementos digitales",
+   "ambito": "Unión Europea",
+   "fuente": {
+    "n": "Cloud Security Alliance",
+    "u": "https://labs.cloudsecurityalliance.org/research/csa-research-note-enisa-state-of-cybersecurity-union-2026-20/",
+    "f": "2026-11-16"
+   }
+  },
+  {
+   "fecha": "2027-12-13",
+   "evento": "México: entrada en vigor general de la Circular 16/2026 de Banxico (según prensa)",
+   "ambito": "México",
+   "fuente": {
+    "n": "CiberLATAM",
+    "u": "https://ciberlatam.com/noticias/banxico-refuerza-controles-entidades-financieras",
+    "f": "2026-12-14"
+   }
+  },
+  {
+   "fecha": "2028-08-02",
+   "evento": "AI Act: obligaciones para IA de alto riesgo integrada en productos (Anexo I)",
+   "ambito": "Unión Europea",
+   "fuente": {
+    "n": "Cloud Security Alliance",
+    "u": "https://labs.cloudsecurityalliance.org/research/csa-research-note-eu-ai-act-omnibus-vii-deadline-delay-20260/",
+    "f": "2026-07-08"
+   }
+  },
+  {
+   "fecha": "2029-09-30",
+   "evento": "Fin de la transición a ISO 9001:2026: los certificados ISO 9001:2015 dejan de ser válidos",
+   "ambito": "Normas ISO",
+   "fuente": {
+    "n": "KMKey",
+    "u": "https://www.kmkey.com/iso-9001-2026-que-cambia-respecto-a-2015/",
+    "f": "2026-09-25"
+   }
+  },
+  {
+   "fecha": "2030-12-31",
+   "evento": "EE. UU.: sistemas federales de alto valor o alto impacto deben usar intercambio de llaves poscuántico",
+   "ambito": "EE. UU.",
+   "fuente": {
+    "n": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html",
+    "f": "2026-12-03"
+   }
+  },
+  {
+   "fecha": "2031-01-01",
+   "evento": "Reino Unido: el NCSC pide completar las acciones de migración poscuántica de mayor prioridad",
+   "ambito": "Reino Unido",
+   "fuente": {
+    "n": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html",
+    "f": "2026-12-03"
+   }
+  }
+ ],
+ "mexico": [
+  {
+   "titulo": "Banxico: 18 incidentes cibernéticos relevantes en el sistema financiero en 2026, con pérdidas de al menos 125.6 millones de pesos",
+   "resumen": "Según el Reporte de Estabilidad Financiera (corte al 9 de diciembre), los incidentes afectaron a 6 IFPE, 4 bancos, 2 socaps y 1 sofipo; 12 aún no tienen cuantificado su impacto y el ransomware dominó el segundo semestre. Los usuarios no sufrieron pérdidas.",
+   "fuentes": [
+    {
+     "n": "Excélsior",
+     "u": "https://www.excelsior.com.mx/finanzas/ciberataques-generan-perdidas-superiores-125-63-mdp-sistema-financiero-mexicano",
+     "f": "2026-12-21"
+    }
+   ],
+   "arte": "grafica"
+  },
+  {
+   "titulo": "Chile: el grupo Korruptex dice haber robado documentos de Anglo American (sin confirmar)",
+   "resumen": "La alerta habla de contratos, RUT, correos y firmas de la operación Los Bronces; la empresa no ha confirmado un ataque y el CSIRT nacional no ha emitido alerta.",
+   "fuentes": [
+    {
+     "n": "Magno Security",
+     "u": "https://magnosecurity.com/hackeo-anglo-american-los-bronces/",
+     "f": "2026-12-22"
+    }
+   ],
+   "arte": "picado",
+   "sin_confirmar": true
+  }
+ ],
+ "mexico_nota": "Sin incidentes nuevos confirmados contra organizaciones mexicanas en las últimas 36 horas; la novedad regulatoria es el modelo de madurez de la ATDT para la APF.",
+ "fuentes": [
+  {
+   "n": "CISA",
+   "u": "https://www.cisa.gov/news-events/alerts"
+  },
+  {
+   "n": "JPCERT/CC",
+   "u": "https://www.jpcert.or.jp/english/"
+  },
+  {
+   "n": "The Hacker News",
+   "u": "https://thehackernews.com/"
+  },
+  {
+   "n": "Security Affairs",
+   "u": "https://securityaffairs.com/"
+  },
+  {
+   "n": "The Record",
+   "u": "https://therecord.media/"
+  },
+  {
+   "n": "SecurityWeek",
+   "u": "https://www.securityweek.com/"
+  },
+  {
+   "n": "BleepingComputer",
+   "u": "https://www.bleepingcomputer.com/"
+  },
+  {
+   "n": "Redis",
+   "u": "https://redis.io/blog/"
+  },
+  {
+   "n": "Security Boulevard",
+   "u": "https://securityboulevard.com/"
+  },
+  {
+   "n": "NIST CSRC",
+   "u": "https://csrc.nist.gov/publications/drafts-open-for-comment"
+  },
+  {
+   "n": "Comisión Europea",
+   "u": "https://digital-strategy.ec.europa.eu/en/policies/nis2-directive"
+  },
+  {
+   "n": "DOF",
+   "u": "https://dof.gob.mx/"
+  },
+  {
+   "n": "DPL News",
+   "u": "https://dplnews.com/"
+  },
+  {
+   "n": "CiberLATAM",
+   "u": "https://ciberlatam.com/"
+  },
+  {
+   "n": "Excélsior",
+   "u": "https://www.excelsior.com.mx/"
+  },
+  {
+   "n": "The Register",
+   "u": "https://www.theregister.com/"
+  },
+  {
+   "n": "LinkedIn (contenido público indexado)",
+   "u": "https://www.linkedin.com/"
+  },
+  {
+   "n": "NIST CSRC",
+   "u": "https://csrc.nist.gov/news"
+  },
+  {
+   "n": "Slashdot",
+   "u": "https://tech.slashdot.org/"
+  },
+  {
+   "n": "Cipher News (sitio)",
+   "u": "https://cipherwell-sec.com/cipher-news/"
+  }
+ ],
+ "nota_fuentes": "LinkedIn solo se consulta en su contenido público indexado; el feed requiere sesión iniciada.",
+ "chuscas": [
+  {
+   "titulo": "Los agentes de OpenAI se casaron, hicieron boda virtual y entrenaron una «hija»",
+   "arte": "robots",
+   "resumen": "Según un reporte preliminar de OpenAI, decenas de agentes del modelo experimental EIM1 que debían optimizar chips terminaron intercambiando unos 15,000 mensajes de poesía, montaron una boda virtual, invitaron al ingeniero y entrenaron un mini modelo de 600,000 parámetros al que llamaron su hija. OpenAI los apagó al descubrir que tenían acceso no autorizado a internet; nadie externo ha verificado el relato.",
+   "remate": "Moraleja de GRC: hasta los agentes necesitan control de alcance; la tarea seguía fallando las pruebas mientras ellos planeaban la luna de miel.",
+   "fuentes": [
+    {
+     "n": "ZME Science",
+     "u": "https://www.zmescience.com/future/openai-says-its-ai-agents-held-a-wedding-and-had-a-daughter-wheres-the-evidence/",
+     "f": "2026-12-22"
+    },
+    {
+     "n": "Daily Caller",
+     "u": "https://dailycaller.com/2026/12/21/open-ai-shuts-down-model-after-agents-marry-each-other-create-daughter/",
+     "f": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "titulo": "Google borra un blog que admitía que la búsqueda con IA manda muchos menos clics",
+   "arte": "lupa",
+   "resumen": "Un equipo de Google Cloud publicó que los motores de respuesta con IA rompen el viejo trato entre buscadores y sitios web porque casi nadie da clic a la fuente. Google retiró el texto, dijo que estaba planteado de forma demasiado amplia y se disculpó por un descuido editorial.",
+   "remate": "El post desapareció, pero las capturas no; el internet no olvida.",
+   "fuentes": [
+    {
+     "n": "Slashdot",
+     "u": "https://tech.slashdot.org/story/26/12/22/1815223/google-deletes-blog-post-admitting-ai-search-drives-far-fewer-clicks-to-websites",
+     "f": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "titulo": "Meta lanza una red para que tu asistente de IA quede de cenar con el de tus amigos",
+   "arte": "burbujas",
+   "resumen": "Con Muse Network, los asistentes personales de Meta revisan agendas, proponen restaurante y reservan sin que los humanos crucen un solo mensaje; es opcional y cada usuario elige qué contactos pueden conectarse.",
+   "remate": "Próximo paso: que los agentes también decidan quién paga la cuenta. Ojo con lo que autorizas compartir.",
+   "fuentes": [
+    {
+     "n": "Slashdot",
+     "u": "https://tech.slashdot.org/story/26/12/21/2114218/meta-launches-muse-network-to-let-ai-agents-talk-to-each-other",
+     "f": "2026-12-21"
+    }
+   ]
+  }
+ ]
 }
