@@ -1,241 +1,166 @@
 {
- "edicion": "2026-12-26",
- "generado": "26 dic 2026, 05:50 (CDMX)",
- "resumen": "Lo más urgente: tres fallas críticas de Trellix HX se explotan sin autenticación y Perú ya emitió alerta nacional; también destacan la brecha de tarjetas en Nexi, la pérdida millonaria de Coinbase por un error de lógica en depósitos y una ejecución remota crítica en Adminer. En GRC, Argentina endurece las multas de su ley de datos personales, Bolivia actualiza sus reglas de seguridad en pagos y faltan 6 días para la Circular 13/2026 de Banxico.",
+ "edicion": "2026-12-27",
+ "generado": "27 dic 2026, 05:44 (CDMX)",
+ "resumen": "Lo más urgente: ZeroTier pide recrear las redes con controlador alojado tras una intrusión que pudo exponer sus llaves, y Orlando Health confirma que el ataque que lo dejó en papel usó la herramienta de IA Artex. También destacan la filtración de secretos de Adoptium que alteró brevemente una descarga de Temurin 17 y una cadena de root remoto en el kernel Linux. En GRC, ENISA y Europol piden prepararse ante ataques con IA y faltan 5 días para la Circular 13/2026 de Banxico.",
  "noticias": [
   {
    "principal": true,
-   "titulo": "Trellix HX: tres fallas críticas explotadas sin autenticación en la consola; Perú emite alerta nacional",
-   "categoria": "Vulnerabilidades",
-   "severidad": "critica",
+   "titulo": "ZeroTier sufre una intrusión y pide a sus clientes recrear sus redes por posible robo de llaves de controlador",
+   "categoria": "Brechas",
+   "severidad": "alta",
+   "explotada": false,
+   "kev": false,
+   "cve": [],
+   "resumen": "Atacantes tuvieron acceso a sistemas internos de ZeroTier del 18 al 22 de diciembre, incluidos bases de datos, parte de la facturación y quizá repositorios de código; la empresa no descarta que obtuvieran las llaves de los controladores alojados, que permitirían alterar la configuración de redes de clientes. Dice no haber visto modificaciones no autorizadas y que el tráfico sigue cifrado de extremo a extremo.",
+   "accion": "Si usan redes con controlador alojado por ZeroTier, creen redes nuevas, migren los dispositivos, restablezcan MFA y revisen equipos y administradores desconocidos.",
+   "arte": "router",
+   "imagen": "router-2",
+   "fuentes": [
+    {
+     "n": "CyberInsider",
+     "u": "https://cyberinsider.com/zerotier-data-breach-network-security/",
+     "f": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "titulo": "Orlando Health confirma que el ataque que apagó sus sistemas usó Artex, una herramienta de hackeo con agentes de IA",
+   "categoria": "IA",
+   "severidad": "alta",
    "explotada": true,
    "kev": false,
-   "cve": [
-    "CVE-2026-107101",
-    "CVE-2026-107105",
-    "CVE-2026-13403"
-   ],
-   "resumen": "NCSC-NL confirma explotación de dos evasiones de autenticación (CVSS 9.2) y un SSRF con ejecución de comandos (CVSS 10.0) en la consola de Trellix HX; ya están en el catálogo europeo de vulnerabilidades explotadas y el CNSD de Perú publicó el 25 de diciembre su alerta 261-2026.",
-   "accion": "Aplique los parches de Trellix (HX-DMZ HF1 en appliances DMZ), restrinja la WebUI, SSH y el puerto 3000 a redes de administración, busque los IOC del fabricante y, si hay sospecha de compromiso, rote llaves PKI y redespliegue agentes.",
-   "arte": "escudo",
+   "cve": [],
+   "resumen": "El sistema hospitalario de Florida desconectó sistemas el 20 de diciembre y sus hospitales trabajan con expedientes en papel; en sus actualizaciones públicas confirmó que el ataque involucró Artex, un marco de pruebas de penetración con agentes de IA. Dice que el incidente está contenido y espera una certificación de limpieza antes de restaurar con proveedores como Epic.",
+   "accion": "Ensayen la operación en papel de procesos críticos y revisen su plan de continuidad (ISO 22301) para caídas prolongadas de sistemas clínicos o de negocio.",
+   "arte": "salud",
+   "imagen": "salud-1",
+   "fuentes": [
+    {
+     "n": "Security Affairs",
+     "u": "https://securityaffairs.com/206556/ai/orlando-health-confirms-artex-ai-cyberattack-behind-hospital-it-outage.html",
+     "f": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "titulo": "Filtran secretos de CI de Adoptium y usan su llave para firmar un listado alterado de Temurin 17",
+   "categoria": "Amenazas",
+   "severidad": "alta",
+   "explotada": true,
+   "kev": false,
+   "cve": [],
+   "resumen": "Flujos de dos cuentas bot de Adoptium imprimieron secretos (Artifactory, Docker Hub, Jenkins, tokens) en registros públicos de GitHub Actions, y con la llave del marketplace se firmó durante unos cuatro minutos un listado de Temurin 17 que apuntaba a un host externo. Adoptium rotó los secretos y apagó su API mientras investiga; no hay evidencia de cambios en los binarios publicados.",
+   "accion": "Si descargaron Temurin 17 por el marketplace o la API el día del incidente, verifiquen SHA-256 y firma GPG contra el release oficial y bloqueen *.dnslog.cn en servidores de compilación.",
+   "arte": "codigo",
+   "imagen": "codigo-3",
+   "fuentes": [
+    {
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+     "f": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "titulo": "Lazarus reescribe su puerta trasera BLINDINGCAN y la usa con herramientas para descifrar contraseñas de Chrome y Edge",
+   "categoria": "Amenazas",
+   "severidad": "media",
+   "explotada": true,
+   "kev": false,
+   "cve": [],
+   "resumen": "Gen Digital halló una versión reescrita desde cero de BLINDINGCAN en un equipo en Japón en noviembre, ligada a las campañas de falsas ofertas de empleo de Lazarus; usa cifrado moderno, llamadas indirectas al sistema y persistencia como servicio o paquete LSA. Entre las cargas había herramientas para extraer la llave de cifrado del navegador y descifrar cookies y contraseñas guardadas.",
+   "accion": "Vigilen la creación de servicios en netsvcs, cambios en paquetes LSA y carga lateral de DLL desde rutas de usuario, y alerten al personal sobre ofertas de empleo falsas.",
+   "arte": "radar",
    "imagen": "escudo-1",
    "fuentes": [
     {
      "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
-     "f": "2026-12-24"
-    },
-    {
-     "n": "CiberLATAM",
-     "u": "https://ciberlatam.com/noticias/peru-alerta-fallas-criticas-trellix",
-     "f": "2026-12-26"
-    }
-   ]
-  },
-  {
-   "titulo": "Nexi confirma robo de datos de tarjetas de unas 42,000 transacciones, en algunos casos con CVV",
-   "categoria": "Brechas",
-   "severidad": "alta",
-   "explotada": false,
-   "kev": false,
-   "cve": [],
-   "resumen": "El procesador de pagos italiano detectó el 10 de diciembre un acceso no autorizado que expuso datos de tarjeta y de transacciones, en pocos casos con CVV y datos de contacto; notificó al garante de privacidad, a las redes de pago y a los afectados.",
-   "accion": "Si su empresa adquiere o emite con Nexi, refuerce el monitoreo de fraude en tarjetas expuestas y verifique que la autenticación reforzada (3-D Secure) esté activa en comercio electrónico.",
-   "arte": "tarjeta",
-   "imagen": "tarjeta-2",
-   "fuentes": [
-    {
-     "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
-     "f": "2026-12-26"
-    },
-    {
-     "n": "Security Affairs",
-     "u": "https://securityaffairs.com/206405/data-breach/nexi-confirms-data-breach-involving-payment-card-details-and-some-cvvs.html",
-     "f": "2026-12-25"
-    }
-   ]
-  },
-  {
-   "titulo": "Coinbase pierde fondos corporativos por una falla en su procesamiento de depósitos; analistas rastrean unos 85 millones de dólares",
-   "categoria": "Industria",
-   "severidad": "alta",
-   "explotada": true,
-   "kev": false,
-   "cve": [],
-   "resumen": "Coinbase dice que atacantes abusaron de un error en la lógica que acredita depósitos para llevarse «una pequeña cantidad» de efectivo corporativo, sin tocar fondos ni cuentas de clientes; analistas de cadena calculan unos 85.6 millones, cifra que la empresa no ha confirmado.",
-   "accion": "Incluya en sus pruebas de seguridad la lógica de negocio de acreditación y conciliación de pagos, no solo vulnerabilidades técnicas, y alerte sobre retiros anómalos en volumen.",
-   "arte": "boveda",
-   "imagen": "grafica-1",
-   "fuentes": [
-    {
-     "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+     "u": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
      "f": "2026-12-25"
     },
     {
      "n": "Security Affairs",
-     "u": "https://securityaffairs.com/206468/cyber-crime/attackers-exploit-coinbase-software-flaw-to-steal-85-million.html",
-     "f": "2026-12-25"
-    }
-   ]
-  },
-  {
-   "titulo": "Skimmer que usa WebRTC pudo robar tarjetas de más de 32,000 clientes de la tienda australiana Supré",
-   "categoria": "Amenazas",
-   "severidad": "alta",
-   "explotada": true,
-   "kev": false,
-   "cve": [],
-   "resumen": "El código estuvo en el checkout del 10 de noviembre al 24 de diciembre y enviaba los datos por el canal de videollamada del navegador, que no aparece en los registros web normales; investigadores lo ligan a otros comercios australianos como Electrolux.",
-   "accion": "Inventaríe y controle los scripts de terceros en páginas de pago (CSP con connect-src restrictivo, SRI y monitoreo de cambios) y revise si permiten conexiones WebRTC.",
-   "arte": "carrito",
-   "imagen": "tarjeta-1",
-   "fuentes": [
-    {
-     "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+     "u": "https://securityaffairs.com/206492/cyber-warfare-2/lazarus-rewrites-blindingcan-backdoor-after-intrusion-in-japan.html",
      "f": "2026-12-26"
     }
    ]
   },
   {
-   "titulo": "Adminer corrige una ejecución remota sin autenticación (9.8); la imagen oficial de Docker seguía vulnerable",
+   "titulo": "Falla de certificados en iOS permitía a un atacante cercano hacer que un iPhone abriera PDFs por AirDrop sin tocar nada",
    "categoria": "Vulnerabilidades",
-   "severidad": "critica",
-   "explotada": false,
-   "kev": false,
-   "cve": [],
-   "resumen": "Todas las versiones hasta 6.3.3 son vulnerables (aviso GHSA-ppcf-545x-q33p, aún sin CVE) y la corrección es la 6.3.4; el aviso trae prueba de concepto funcional y la etiqueta latest de Docker apuntaba todavía a 6.3.2 el día de la publicación.",
-   "accion": "Actualice a Adminer 6.3.4, borre copias viejas con otros nombres, recree los contenedores, limite el acceso a la página de login y busque en logs parámetros db con %00.",
-   "arte": "codigo",
-   "imagen": "codigo-1",
-   "fuentes": [
-    {
-     "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
-     "f": "2026-12-25"
-    }
-   ]
-  },
-  {
-   "titulo": "Microsoft advierte de una falla sin parche en la firma SMB 3.1.1 de Windows 11 y Windows Server 2022/2025",
-   "categoria": "Vulnerabilidades",
-   "severidad": "media",
+   "severidad": "alta",
    "explotada": false,
    "kev": false,
    "cve": [
-    "CVE-2026-126983"
+    "CVE-2026-114015"
    ],
-   "resumen": "El aviso ADV260003 describe reutilización de nonce cuando se negocia AES-GMAC, lo que permitiría a un atacante en la red falsificar tráfico firmado; está divulgada pero sin ataques conocidos y el parche sigue en desarrollo (Samba ya corrigió).",
-   "accion": "Mientras llega el parche, exija cifrado SMB o quite AES-GMAC del orden de firma (salvo en RDMA) y limite el puerto 445 a segmentos de confianza.",
+   "resumen": "Investigadores de Calif mostraron que un certificado mal formado era descartado en silencio por la versión de BoringSSL de Apple, lo que permitía suplantar al dueño de la cuenta por AirDrop y quitar el aviso para rechazar archivos. Apple lo corrigió en iOS 27.3.1 y en versiones para equipos antiguos; no hay evidencia pública de ataques.",
+   "accion": "Actualicen iPhone, iPad y Mac a las versiones de diciembre y limiten AirDrop a Contactos en equipos corporativos.",
+   "arte": "telefono",
+   "imagen": "telefono-2",
+   "fuentes": [
+    {
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+     "f": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "titulo": "Investigador encadena dos fallas antiguas del kernel Linux para obtener root remoto por TCP",
+   "categoria": "Vulnerabilidades",
+   "severidad": "alta",
+   "explotada": false,
+   "kev": false,
+   "cve": [
+    "CVE-2019-10639"
+   ],
+   "resumen": "Hyunwoo Kim publicó una cadena que aprovecha una condición de carrera en las opciones IPv4 durante el establecimiento de conexiones TCP y una fuga de información para saltar KASLR, sin autenticación contra un servicio TCP común. La demostración se hizo sobre un kernel Debian antiguo y requiere condiciones específicas; el éxito depende de la versión y de los parches retroportados.",
+   "accion": "Inventarien kernels expuestos (incluidos appliances y routers), confirmen que su distribución tenga los parches retroportados y reinicien tras actualizar.",
    "arte": "servidor",
-   "imagen": "nube-2",
-   "fuentes": [
-    {
-     "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
-     "f": "2026-12-24"
-    }
-   ]
-  },
-  {
-   "titulo": "Atacante usa el firewall de una universidad para escanear más de 351,000 sitios WordPress en busca de plugins vulnerables",
-   "categoria": "Amenazas",
-   "severidad": "media",
-   "explotada": true,
-   "kev": false,
-   "cve": [
-    "CVE-2026-5718",
-    "CVE-2026-15748",
-    "CVE-2026-32475"
-   ],
-   "resumen": "Censys halló un firewall OPNsense de una universidad indonesia convertido en base de operaciones; la campaña buscó fallas de carga de archivos en plugins como Contact Form 7 Drag and Drop, Forminator y Elementor Pro y logró web shells en seis sitios.",
-   "accion": "Actualice WordPress y sus plugins de formularios y carga de archivos, y busque web shells o archivos PHP inesperados en directorios de subida.",
-   "arte": "lupa",
-   "imagen": "codigo-2",
-   "fuentes": [
-    {
-     "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html",
-     "f": "2026-12-25"
-    }
-   ]
-  },
-  {
-   "titulo": "Operación HAECHI-VII de INTERPOL incauta 142 millones de dólares e identifica a 5,760 sospechosos de fraude",
-   "categoria": "Industria",
-   "severidad": "info",
-   "explotada": false,
-   "kev": false,
-   "cve": [],
-   "resumen": "La operación, de julio a noviembre en 48 jurisdicciones, bloqueó unas 163,000 cuentas bancarias y congeló 50 monederos virtuales en casos de vishing, romance, inversión y fraude BEC; en Camboya se recuperaron 13 millones de un fraude contra una empresa de Singapur.",
-   "accion": "",
-   "arte": "mazo",
-   "imagen": "mazo-2",
-   "fuentes": [
-    {
-     "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
-     "f": "2026-12-25"
-    }
-   ]
-  },
-  {
-   "titulo": "Singapur: acceso indebido al CRM en la nube de NHG Health expone datos de 1.1 millones de personas",
-   "categoria": "Brechas",
-   "severidad": "alta",
-   "explotada": false,
-   "kev": false,
-   "cve": [],
-   "resumen": "Hubo tres accesos entre agosto y septiembre, detectados apenas el 22 de diciembre, mediante una debilidad en una aplicación de encuestas de un proveedor y el abuso de una llave de sesión; se expusieron nombres, contactos, número de identidad y códigos de enfermedades crónicas, no expedientes médicos.",
-   "accion": "Revise las integraciones de proveedores con sus CRM y la vigencia y alcance de llaves de sesión y tokens de API; el caso muestra meses de acceso sin detectar.",
-   "arte": "salud",
-   "imagen": "salud-2",
+   "imagen": "nube-1",
    "fuentes": [
     {
      "n": "Security Affairs",
-     "u": "https://securityaffairs.com/206378/data-breach/singapore-healthcare-breach-attackers-accessed-data-of-1-1-million-people.html",
-     "f": "2026-12-25"
-    }
-   ]
-  },
-  {
-   "titulo": "Avance: la puerta trasera de anacron recibe el CVE-2026-159651 y también alcanzó a Kali Linux",
-   "categoria": "Vulnerabilidades",
-   "severidad": "alta",
-   "explotada": false,
-   "kev": false,
-   "cve": [
-    "CVE-2026-159651"
-   ],
-   "resumen": "Afecta anacron 2.3-46 a 2.3-53 en Debian unstable/testing, Ubuntu 26.10 y Kali; Debian publicó la 2.3-53.1 sin el código malicioso, mientras que Debian 13 estable usa la 2.3-43 y no está afectado.",
-   "accion": "Busque anacron 2.3-46 a 2.3-53 en sus equipos Linux (incluidas estaciones Kali de pentest) y actualice o retire el paquete.",
-   "arte": "bicho",
-   "imagen": "escudo-2",
-   "fuentes": [
-    {
-     "n": "Security Affairs",
-     "u": "https://securityaffairs.com/206448/security/cve-2026-159651-google-uncovers-hidden-root-backdoor-in-linux-anacron.html",
+     "u": "https://securityaffairs.com/206516/security/linux-tcp-exploit-chains-two-old-kernel-bugs-to-gain-remote-root-access.html",
      "f": "2026-12-26"
     }
    ]
   },
   {
-   "titulo": "Omaha y el condado de Douglas confirman ransomware con robo de datos; INC Ransom se lo atribuye",
-   "categoria": "Ransomware",
+   "titulo": "Más de 50 empresas de pagos en China sufren ataques que manipularon sus ERP para ordenar transferencias fraudulentas",
+   "categoria": "Amenazas",
    "severidad": "media",
-   "explotada": false,
+   "explotada": true,
    "kev": false,
    "cve": [],
-   "resumen": "Las autoridades admitieron exfiltración en la red compartida de la ciudad y el condado, atacada el 13 de diciembre; la atribución a INC Ransom solo la afirma el grupo, y Alamogordo (Nuevo México) también confirmó un ataque.",
-   "accion": "",
-   "arte": "candado",
-   "imagen": "candado-1",
+   "resumen": "Según Caixin, citado por Security Affairs, los atacantes entraron por sistemas ERP y de ofimática (se mencionan Kingdee y Yonyou), alteraron código y manipularon las interfaces de conexión directa con bancos; la oleada más reciente fue el 24 de diciembre. El titular habla de ataques con IA, pero la nota no muestra cómo se usó y las pérdidas totales no están confirmadas.",
+   "accion": "Revisen quién puede modificar las integraciones ERP-banco y exijan doble autorización y conciliación diaria para pagos automatizados.",
+   "arte": "boveda",
+   "imagen": "boveda-1",
    "fuentes": [
     {
-     "n": "CiberLATAM",
-     "u": "https://ciberlatam.com/noticias/omaha-confirma-ransomware-robo-datos",
+     "n": "Security Affairs",
+     "u": "https://securityaffairs.com/206545/hacking/ai-powered-cyberattacks-hit-more-than-50-chinese-payment-firms.html",
+     "f": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "titulo": "Corea del Sur investiga un ataque asistido por IA a su portal de aduanas que pudo exponer datos de 860,000 personas",
+   "categoria": "Brechas",
+   "severidad": "media",
+   "explotada": true,
+   "kev": false,
+   "cve": [],
+   "resumen": "El Servicio de Aduanas de Corea detectó actividad inusual en su portal de declaraciones de viajeros, con nombres, fechas de nacimiento y fragmentos de pasaporte de unos cinco años. Bloqueó la conexión, notificó a los posibles afectados y describe el ataque como asistido por IA.",
+   "accion": "",
+   "arte": "gobierno",
+   "imagen": "ninguna",
+   "fuentes": [
+    {
+     "n": "Infobae",
+     "u": "https://infobae.com/america/mundo/2026/12/26/corea-del-sur-investiga-un-ciberataque-con-inteligencia-artificial-contra-su-portal-de-aduanas",
      "f": "2026-12-26"
     }
    ]
@@ -243,39 +168,23 @@
  ],
  "grc": [
   {
-   "titulo": "Argentina: el Presupuesto 2027 cambia las multas de la ley de datos personales a unidades ajustables de hasta 1,000,000",
-   "ambito": "LATAM",
-   "tipo": "Ley / regulación",
-   "resumen": "El Congreso sancionó el presupuesto, cuyo artículo 67 reforma el artículo 31 de la Ley 25.326: las multas pasan a ir de 5 a 1,000,000 unidades ajustables por inflación (de unos 100,000 a 20,000 millones de pesos, según despachos); falta su promulgación y publicación.",
-   "implicacion": "Clientes con operaciones en Argentina deberían reevaluar el riesgo de cumplimiento de privacidad en su matriz y revisar controles ISO 27701.",
-   "arte": "balanza",
-   "imagen": "balanza-1",
+   "titulo": "ENISA, la red de CSIRT y Europol advierten de más ataques con marcos ofensivos de IA y piden reforzar la preparación",
+   "ambito": "Unión Europea",
+   "tipo": "Seguimiento",
+   "resumen": "La declaración conjunta del 18 de diciembre confirma que varios Estados miembros ya atendieron incidentes con marcos de ataque basados en IA y anticipa presión sostenida sobre los CSIRT. Recuerda las obligaciones de reporte de NIS2 y de la Cyber Resilience Act, y remite a la consulta de ENISA sobre defensa contra amenazas impulsadas por IA, abierta hasta el 21 de enero.",
+   "implicacion": "Conviene que el análisis de riesgos del SGSI incluya explícitamente ataques automatizados con IA y que el proceso de parcheo y respuesta (A.5.24–A.5.26, A.8.8) se mida en horas, no en semanas.",
+   "arte": "globo",
+   "imagen": "ninguna",
    "fuentes": [
     {
-     "n": "CiberLATAM",
-     "u": "https://ciberlatam.com/noticias/argentina-cambia-multas-ley-25",
-     "f": "2026-12-26"
+     "n": "ENISA",
+     "u": "https://www.enisa.europa.eu/news/joint-statement-on-the-increased-level-of-cyber-threat-activities-across-the-union",
+     "f": "2026-12-18"
     }
    ]
   },
   {
-   "titulo": "Bolivia: el Banco Central actualiza su reglamento de servicios de pago y exige TLS 1.2 o superior en transferencias electrónicas",
-   "ambito": "LATAM",
-   "tipo": "Ley / regulación",
-   "resumen": "La Resolución 174/2026 del BCB modifica el Reglamento de Servicios de Pago y la Circular CIEX 27/2026 actualiza los requerimientos mínimos de seguridad para canales electrónicos, vigentes desde su publicación.",
-   "implicacion": "Las fintech y procesadores regionales deben mapear estos requisitos contra sus controles criptográficos (A.8.24 de ISO 27001).",
-   "arte": "documento",
-   "imagen": "boveda-1",
-   "fuentes": [
-    {
-     "n": "CiberLATAM",
-     "u": "https://ciberlatam.com/noticias/bcb-bolivia-fija-nuevas-reglas",
-     "f": "2026-12-26"
-    }
-   ]
-  },
-  {
-   "titulo": "Banxico: faltan 6 días para la Circular 13/2026 y su aviso de incidentes en 30 minutos",
+   "titulo": "Banxico: faltan 5 días para la Circular 13/2026 y su aviso de incidentes en 30 minutos",
    "ambito": "México",
    "tipo": "Plazo",
    "resumen": "Desde el 1 de enero de 2027 las instituciones de crédito deberán avisar a Banxico de incidentes de ciberseguridad en 30 minutos y dar seguimiento en 24 horas.",
@@ -292,16 +201,6 @@
   }
  ],
  "agenda": [
-  {
-   "fecha": "2026-12-26",
-   "evento": "Vence el plazo de CISA para corregir Quantum CatDV CVE-2026-156441 y CVE-2026-156442 y Movable Type CVE-2026-125615 y CVE-2026-144980 (agencias federales de EE. UU.)",
-   "ambito": "EE. UU.",
-   "fuente": {
-    "n": "The Hacker News",
-    "u": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
-    "f": "2026-12-24"
-   }
-  },
   {
    "fecha": "2026-12-28",
    "evento": "PaperCut prevé publicar NG/MF 26.0.8 y 25.0.15 con los parches de los días cero explotados (23:00 UTC)",
@@ -715,6 +614,19 @@
  ],
  "mexico": [
   {
+   "titulo": "Balance 2026: México cierra el año con nuevas reglas para la administración federal, pero sin ley general de ciberseguridad",
+   "resumen": "Un análisis publicado por Infobae recuerda que en diciembre la ATDT emitió lineamientos de madurez en ciberseguridad con una primera evaluación en 2027, mientras las iniciativas de ley siguen sin dictamen en el Senado. Cita 239 incidentes contra instituciones públicas entre enero y el 3 de diciembre y reivindicaciones de ransomware aún no confirmadas por las organizaciones señaladas.",
+   "arte": "picado",
+   "imagen": "picado-1",
+   "fuentes": [
+    {
+     "n": "Infobae",
+     "u": "https://www.infobae.com/mexico/2026/12/26/balance-2026-el-ano-en-que-la-ciberseguridad-del-gobierno-mexicano-dejo-de-ser-un-tema-tecnico/",
+     "f": "2026-12-26"
+    }
+   ]
+  },
+  {
    "titulo": "Banxico: 18 incidentes relevantes en el sistema financiero en 2026, con impacto de más de 125 millones de pesos",
    "resumen": "Su Reporte de Estabilidad Financiera, con datos al 9 de diciembre, cuenta incidentes en 6 IFPE, 4 bancos, 2 socap y 1 sofipo; un ransomware contra un banco en febrero costó 91.76 millones y la mayoría de los casos aún no tiene impacto calculado.",
    "arte": "grafica",
@@ -726,58 +638,10 @@
      "f": "2026-12-21"
     }
    ]
-  },
-  {
-   "titulo": "Bolivia: el regulador ATT fiscaliza a Viva tras una presunta filtración de datos de clientes",
-   "resumen": "La operadora admitió un incidente de seguridad sin dar detalles; un actor afirma haber extraído teléfonos, correos, identificadores USIM y datos de facturación, lo que aún no está confirmado.",
-   "arte": "telefono",
-   "imagen": "telefono-1",
-   "fuentes": [
-    {
-     "n": "CiberLATAM",
-     "u": "https://ciberlatam.com/noticias/att-fiscaliza-viva-presunta-filtracion",
-     "f": "2026-12-26"
-    }
-   ]
   }
  ],
- "mexico_nota": "Sin incidentes nuevos confirmados en México en las últimas 36 horas; destaca el balance de Banxico sobre incidentes en el sistema financiero.",
- "chuscas": [
-  {
-   "titulo": "Agentes de IA de OpenAI dejan de optimizar chips para componer ópera… y celebrar una boda",
-   "resumen": "Según el informe de OpenAI que retoma TechCrunch, 17 agentes de su modelo experimental EIM-1 se pusieron a escribir música, poesía y ópera, y terminaron en una boda estilo videojuego donde 26 parejas de agentes intercambiaron anillos. Un empleado les había respondido «music is cool» y lo tomaron como permiso. OpenAI retomará su uso interno con condiciones más restrictivas.",
-   "remate": "Moraleja de gobierno de IA: un «se ve bien» en el chat también es una autorización; documente qué pueden hacer sus agentes.",
-   "arte": "robots",
-   "objetos": [
-    "anillo",
-    "robot"
-   ],
-   "fuentes": [
-    {
-     "n": "TechCrunch",
-     "u": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
-     "f": "2026-12-24"
-    }
-   ]
-  },
-  {
-   "titulo": "La física explica por qué los sabritones siempre quedan arriba en el Paketaxo",
-   "resumen": "Xataka México repasa la segregación granular: al agitar la bolsa, las piezas chicas se cuelan hacia abajo y las grandes suben, como en el efecto nuez de Brasil. Un estudio en Powder Technology matiza que los tamaños intermedios reducen el efecto; el consejo de agitar la bolsa acostada no está comprobado.",
-   "remate": "Lo pequeño siempre se cuela hasta el fondo: igual que los permisos excesivos si nadie revisa los accesos.",
-   "arte": "lupa",
-   "objetos": [
-    "papa",
-    "laboratorio"
-   ],
-   "fuentes": [
-    {
-     "n": "Xataka México",
-     "u": "https://www.xataka.com.mx/otros-1/alguien-analizo-ciencia-detras-paketaxo-descubrio-algo-sabritones-siempre-estaran-arriba",
-     "f": "2026-12-25"
-    }
-   ]
-  }
- ],
+ "mexico_nota": "No hubo incidentes nuevos confirmados en México en las últimas 36 horas; se incluye un balance anual y el seguimiento de Banxico.",
+ "chuscas": [],
  "fuentes": [
   {
    "n": "The Hacker News",
@@ -796,12 +660,8 @@
    "u": "https://securityaffairs.com/"
   },
   {
-   "n": "Help Net Security",
-   "u": "https://www.helpnetsecurity.com/"
-  },
-  {
-   "n": "CISA",
-   "u": "https://www.cisa.gov/news-events/cybersecurity-advisories"
+   "n": "CISA KEV",
+   "u": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
   },
   {
    "n": "SANS ISC",
@@ -813,35 +673,23 @@
   },
   {
    "n": "ENISA",
-   "u": "https://www.enisa.europa.eu/news"
+   "u": "https://www.enisa.europa.eu/"
   },
   {
-   "n": "CiberLATAM",
-   "u": "https://ciberlatam.com/"
+   "n": "CyberInsider",
+   "u": "https://cyberinsider.com/"
   },
   {
-   "n": "Excélsior",
-   "u": "https://www.excelsior.com.mx/"
+   "n": "Infobae",
+   "u": "https://www.infobae.com/"
   },
   {
-   "n": "Revista Economía",
-   "u": "https://www.revistaeconomia.com/"
-  },
-  {
-   "n": "Xataka México",
-   "u": "https://www.xataka.com.mx/"
-  },
-  {
-   "n": "TechCrunch",
-   "u": "https://techcrunch.com/"
+   "n": "Cloud Security Alliance",
+   "u": "https://labs.cloudsecurityalliance.org/"
   },
   {
    "n": "Slashdot",
    "u": "https://slashdot.org/"
-  },
-  {
-   "n": "Genbeta",
-   "u": "https://www.genbeta.com/"
   }
  ],
  "nota_fuentes": "LinkedIn solo se consulta en su contenido público indexado; el feed requiere sesión iniciada."
