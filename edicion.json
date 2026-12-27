@@ -641,7 +641,42 @@
   }
  ],
  "mexico_nota": "No hubo incidentes nuevos confirmados en México en las últimas 36 horas; se incluye un balance anual y el seguimiento de Banxico.",
- "chuscas": [],
+ "chuscas": [
+  {
+   "titulo": "Teletrabajo no es tiempo libre: tribunal de Madrid avala despido tras el informe de un detective",
+   "resumen": "Una aseguradora española contrató a un detective que, durante cuatro días, documentó que un empleado en home office atendía clientes de su propia gestoría en horario laboral. Un juzgado había anulado el despido, pero el Tribunal Superior de Justicia de Madrid lo declaró procedente; la sentencia aún puede recurrirse ante el Supremo.",
+   "remate": "Moraleja para RR. HH. y para el SGSI: la política de trabajo remoto (A.6.7) debe decir con claridad qué se espera y cómo se supervisa, antes de que haga falta un detective.",
+   "arte": "mazo",
+   "objetos": [
+    "detective",
+    "oficina"
+   ],
+   "fuentes": [
+    {
+     "n": "Xataka México",
+     "u": "https://www.xataka.com.mx/empresas-y-economia/empresa-contrato-a-detective-para-seguir-a-empleado-que-atendia-su-propio-negocio-home-office-ahora-esta-despedido",
+     "f": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "titulo": "¿Por qué hay CGI que se ve mal? Un supervisor de Marvel culpa al reloj, no a los artistas",
+   "resumen": "Jerome Chen, supervisor de efectos visuales de Marvel, dijo a The Hollywood Reporter que una toma mal hecha suele significar que el equipo se quedó sin tiempo para iterar. Señala la sobreproducción del streaming y los cambios de último momento, y recuerda el triángulo clásico: presupuesto, tiempo y calidad, elige dos.",
+   "remate": "Lo mismo pasa con las auditorías: el control que se implementa la semana previa a la certificación también se nota en pantalla.",
+   "arte": "robots",
+   "objetos": [
+    "pelicula",
+    "computadora"
+   ],
+   "fuentes": [
+    {
+     "n": "Xataka México",
+     "u": "https://www.xataka.com.mx/cine-y-tv/supervisor-efectos-visuales-marvel-explica-que-cgi-luce-cada-vez-peor-cine-ves-toma-mal-hecha-porque-se-quedaron-tiempo",
+     "f": "2026-12-26"
+    }
+   ]
+  }
+ ],
  "fuentes": [
   {
    "n": "The Hacker News",
@@ -690,6 +725,10 @@
   {
    "n": "Slashdot",
    "u": "https://slashdot.org/"
+  },
+  {
+   "n": "Xataka México",
+   "u": "https://www.xataka.com.mx/"
   }
  ],
  "nota_fuentes": "LinkedIn solo se consulta en su contenido público indexado; el feed requiere sesión iniciada."
