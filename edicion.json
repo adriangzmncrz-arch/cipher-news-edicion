@@ -1,196 +1,304 @@
 {
- "edicion": "2026-12-27",
- "generado": "27 dic 2026, 05:44 (CDMX)",
- "resumen": "Lo más urgente: ZeroTier pide recrear las redes con controlador alojado tras una intrusión que pudo exponer sus llaves, y Orlando Health confirma que el ataque que lo dejó en papel usó la herramienta de IA Artex. También destacan la filtración de secretos de Adoptium que alteró brevemente una descarga de Temurin 17 y una cadena de root remoto en el kernel Linux. En GRC, ENISA y Europol piden prepararse ante ataques con IA y faltan 5 días para la Circular 13/2026 de Banxico.",
+ "edicion": "2026-12-28",
+ "generado": "28 dic 2026, 05:48 (CDMX)",
+ "resumen": "Lo más urgente: PaperCut libera hoy a las 17:00 (CDMX) los parches para días cero de NG/MF ya explotados con cadenas generadas con IA, y Halo apagó su HaloPSA alojado tras publicarse un exploit sin autenticación; también hay fallas críticas en ActiveMQ y Cacti, y brechas en Mistral AI, Blackboard, Vodafone, Rogers y Nexi. En GRC, un tribunal neerlandés frenó la venta de las gafas de Meta por privacidad, DORA fija el 31 de diciembre como corte de su registro y faltan 4 días para la Circular 13/2026 de Banxico.",
  "noticias": [
   {
    "principal": true,
-   "titulo": "ZeroTier sufre una intrusión y pide a sus clientes recrear sus redes por posible robo de llaves de controlador",
-   "categoria": "Brechas",
-   "severidad": "alta",
-   "explotada": false,
+   "titulo": "PaperCut publica hoy los parches para los días cero de NG/MF explotados con cadenas de ataque generadas con IA",
+   "categoria": "Vulnerabilidades",
+   "severidad": "critica",
+   "explotada": true,
    "kev": false,
    "cve": [],
-   "resumen": "Atacantes tuvieron acceso a sistemas internos de ZeroTier del 18 al 22 de diciembre, incluidos bases de datos, parte de la facturación y quizá repositorios de código; la empresa no descarta que obtuvieran las llaves de los controladores alojados, que permitirían alterar la configuración de redes de clientes. Dice no haber visto modificaciones no autorizadas y que el tráfico sigue cifrado de extremo a extremo.",
-   "accion": "Si usan redes con controlador alojado por ZeroTier, creen redes nuevas, migren los dispositivos, restablezcan MFA y revisen equipos y administradores desconocidos.",
-   "arte": "router",
-   "imagen": "router-2",
+   "resumen": "PaperCut confirmó ataques dirigidos contra servidores NG/MF expuestos a internet con cadenas de varios pasos construidas con IA, y programó las versiones 26.0.8 y 25.0.15 para hoy 28 de diciembre a las 23:00 UTC (17:00 de CDMX); los CVE se publicarán junto con los parches y la versión 24 o anteriores no recibirá corrección.",
+   "accion": "Bloquea el acceso desde internet a los servidores NG/MF, revisa cuentas, plugins en server/lib-ext y bitácoras en busca de compromiso, y actualiza a 26.0.8 o 25.0.15 en cuanto salgan.",
+   "arte": "escudo",
+   "imagen": "ninguna",
    "fuentes": [
     {
-     "n": "CyberInsider",
-     "u": "https://cyberinsider.com/zerotier-data-breach-network-security/",
-     "f": "2026-12-25"
+     "n": "Tenable",
+     "u": "https://tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities",
+     "f": "2026-12-24"
     }
    ]
   },
   {
-   "titulo": "Orlando Health confirma que el ataque que apagó sus sistemas usó Artex, una herramienta de hackeo con agentes de IA",
+   "titulo": "Halo apaga toda su plataforma HaloPSA alojada tras publicarse un exploit sin autenticación (Halo2Shell)",
+   "categoria": "Vulnerabilidades",
+   "severidad": "critica",
+   "explotada": false,
+   "kev": false,
+   "cve": [],
+   "resumen": "Un investigador publicó el 27 de diciembre una cadena de explotación con prueba de concepto que permite ejecutar código en servidores HaloPSA sin iniciar sesión; Halo desconectó todas sus instancias alojadas como precaución y preparaba parches, sin CVE asignado y sin ataques confirmados hasta ahora.",
+   "accion": "Si usas HaloPSA autoalojado, bloquea en el WAF los POST a /api/tickets y /api/kbarticle/vote (o desconecta la instancia), busca aplicaciones API de administrador desconocidas y rota credenciales guardadas en tickets e integraciones.",
+   "arte": "servidor",
+   "imagen": "nube-2",
+   "fuentes": [
+    {
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+     "f": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "titulo": "Falla crítica en Apache ActiveMQ Classic permite ejecución remota sin autenticación si hay conectores WebSocket",
+   "categoria": "Vulnerabilidades",
+   "severidad": "critica",
+   "explotada": false,
+   "kev": false,
+   "cve": [
+    "CVE-2026-149118"
+   ],
+   "resumen": "El broker carga configuración controlada por el atacante antes de validar al cliente, así que contraseñas y reglas de acceso no frenan el ataque; afecta de la 5.14.0 a la 5.19.12 y de la 6.0.0 a la 6.4.0, y no hay ataques reportados todavía.",
+   "accion": "Actualiza a 5.19.13 o 6.4.1 y revisa si tienes conectores WS/WSS habilitados (configuraciones heredadas los abrían en el puerto 61614).",
+   "arte": "bicho",
+   "imagen": "nube-3",
+   "fuentes": [
+    {
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+     "f": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "titulo": "Cacti: falla crítica sin parche permite crear cuentas de administrador sin login en ciertas configuraciones de nginx",
+   "categoria": "Vulnerabilidades",
+   "severidad": "critica",
+   "explotada": false,
+   "kev": false,
+   "cve": [],
+   "resumen": "El aviso GHSA-qpc4-4j9q-wc9g (CVSS 9.8) afecta de Cacti 1.2.0 a 1.2.31 cuando nginx pasa peticiones a PHP-FPM sin comprobar que el archivo exista; ya hay prueba de concepto pública, no existe versión corregida y también podría exponer cadenas de comunidad SNMP.",
+   "accion": "Restringe el acceso a la interfaz de Cacti, agrega la comprobación de existencia de archivo en nginx o cgi.fix_pathinfo=0, elimina cuentas desconocidas y cambia las comunidades SNMP.",
+   "arte": "router",
+   "imagen": "ninguna",
+   "fuentes": [
+    {
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+     "f": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "titulo": "Intruso accedió a sandboxes del asistente Vibe de Mistral AI; código y secretos de clientes pudieron quedar expuestos",
    "categoria": "IA",
    "severidad": "alta",
    "explotada": true,
    "kev": false,
    "cve": [],
-   "resumen": "El sistema hospitalario de Florida desconectó sistemas el 20 de diciembre y sus hospitales trabajan con expedientes en papel; en sus actualizaciones públicas confirmó que el ataque involucró Artex, un marco de pruebas de penetración con agentes de IA. Dice que el incidente está contenido y espera una certificación de limpieza antes de restaurar con proveedores como Epic.",
-   "accion": "Ensayen la operación en papel de procesos críticos y revisen su plan de continuidad (ISO 22301) para caídas prolongadas de sistemas clínicos o de negocio.",
-   "arte": "salud",
-   "imagen": "salud-1",
+   "resumen": "Mistral confirmó que un intruso entró a sandboxes de Vibe creados el 3 y 4 de noviembre, que podían contener código de repositorios de GitHub, archivos y secretos; dice que contuvo el acceso en horas, pero no sabe con precisión qué se copió ni ha publicado un aviso formal.",
+   "accion": "Si usaste Vibe esos días, rota los secretos y tokens que tocaron esas tareas, revisa los permisos de la app de Mistral en GitHub y conserva las bitácoras antes de que expiren.",
+   "arte": "chip",
+   "imagen": "codigo-2",
    "fuentes": [
     {
-     "n": "Security Affairs",
-     "u": "https://securityaffairs.com/206556/ai/orlando-health-confirms-artex-ai-cyberattack-behind-hospital-it-outage.html",
-     "f": "2026-12-27"
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+     "f": "2026-12-28"
     }
    ]
   },
   {
-   "titulo": "Filtran secretos de CI de Adoptium y usan su llave para firmar un listado alterado de Temurin 17",
-   "categoria": "Amenazas",
+   "titulo": "Vim en terminal podía ejecutar comandos al abrir un archivo de texto pese a las protecciones de modeline",
+   "categoria": "Vulnerabilidades",
    "severidad": "alta",
-   "explotada": true,
+   "explotada": false,
    "kev": false,
-   "cve": [],
-   "resumen": "Flujos de dos cuentas bot de Adoptium imprimieron secretos (Artifactory, Docker Hub, Jenkins, tokens) en registros públicos de GitHub Actions, y con la llave del marketplace se firmó durante unos cuatro minutos un listado de Temurin 17 que apuntaba a un host externo. Adoptium rotó los secretos y apagó su API mientras investiga; no hay evidencia de cambios en los binarios publicados.",
-   "accion": "Si descargaron Temurin 17 por el marketplace o la API el día del incidente, verifiquen SHA-256 y firma GPG contra el release oficial y bloqueen *.dnslog.cn en servidores de compilación.",
+   "cve": [
+    "CVE-2026-160591"
+   ],
+   "resumen": "La falla (CVSS 8.5) afecta a Vim en terminal en sistemas tipo Unix antes de la 9.2.1608 y abusa de la respuesta del terminal a una consulta automática; modelinestrict no la frena y un archivo tags manipulado también sirve de vector.",
+   "accion": "Actualiza Vim a 9.2.1611 (o al paquete con backport de tu distribución) y evita abrir archivos no confiables en Vim de terminal hasta entonces.",
    "arte": "codigo",
-   "imagen": "codigo-3",
+   "imagen": "escudo-2",
    "fuentes": [
     {
      "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
-     "f": "2026-12-25"
+     "u": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+     "f": "2026-12-28"
     }
    ]
   },
   {
-   "titulo": "Lazarus reescribe su puerta trasera BLINDINGCAN y la usa con herramientas para descifrar contraseñas de Chrome y Edge",
-   "categoria": "Amenazas",
-   "severidad": "media",
+   "titulo": "Blackboard confirma acceso no autorizado tras apagar su plataforma educativa en todo el mundo durante unas 35 horas",
+   "categoria": "Brechas",
+   "severidad": "alta",
    "explotada": true,
    "kev": false,
    "cve": [],
-   "resumen": "Gen Digital halló una versión reescrita desde cero de BLINDINGCAN en un equipo en Japón en noviembre, ligada a las campañas de falsas ofertas de empleo de Lazarus; usa cifrado moderno, llamadas indirectas al sistema y persistencia como servicio o paquete LSA. Entre las cargas había herramientas para extraer la llave de cifrado del navegador y descifrar cookies y contraseñas guardadas.",
-   "accion": "Vigilen la creación de servicios en netsvcs, cambios en paquetes LSA y carga lateral de DLL desde rutas de usuario, y alerten al personal sobre ofertas de empleo falsas.",
-   "arte": "radar",
-   "imagen": "escudo-1",
+   "resumen": "El LMS quedó fuera de línea desde el 26 de diciembre en regiones de América, Europa, Asia-Pacífico y África; el 27 la empresa confirmó acceso no autorizado a un subconjunto aislado de clientes y empezó a restablecer el servicio, sin aclarar aún si hubo datos afectados.",
+   "accion": "Si tu institución usa Blackboard, sigue el portal de estado, aplica los cambios de configuración que pida el proveedor y alerta a usuarios sobre correos falsos de cambio de contraseña.",
+   "arte": "nube",
+   "imagen": "ninguna",
    "fuentes": [
     {
-     "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
-     "f": "2026-12-25"
-    },
-    {
-     "n": "Security Affairs",
-     "u": "https://securityaffairs.com/206492/cyber-warfare-2/lazarus-rewrites-blindingcan-backdoor-after-intrusion-in-japan.html",
-     "f": "2026-12-26"
-    }
-   ]
-  },
-  {
-   "titulo": "Falla de certificados en iOS permitía a un atacante cercano hacer que un iPhone abriera PDFs por AirDrop sin tocar nada",
-   "categoria": "Vulnerabilidades",
-   "severidad": "alta",
-   "explotada": false,
-   "kev": false,
-   "cve": [
-    "CVE-2026-114015"
-   ],
-   "resumen": "Investigadores de Calif mostraron que un certificado mal formado era descartado en silencio por la versión de BoringSSL de Apple, lo que permitía suplantar al dueño de la cuenta por AirDrop y quitar el aviso para rechazar archivos. Apple lo corrigió en iOS 27.3.1 y en versiones para equipos antiguos; no hay evidencia pública de ataques.",
-   "accion": "Actualicen iPhone, iPad y Mac a las versiones de diciembre y limiten AirDrop a Contactos en equipos corporativos.",
-   "arte": "telefono",
-   "imagen": "telefono-2",
-   "fuentes": [
-    {
-     "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
-     "f": "2026-12-25"
-    }
-   ]
-  },
-  {
-   "titulo": "Investigador encadena dos fallas antiguas del kernel Linux para obtener root remoto por TCP",
-   "categoria": "Vulnerabilidades",
-   "severidad": "alta",
-   "explotada": false,
-   "kev": false,
-   "cve": [
-    "CVE-2019-10639"
-   ],
-   "resumen": "Hyunwoo Kim publicó una cadena que aprovecha una condición de carrera en las opciones IPv4 durante el establecimiento de conexiones TCP y una fuga de información para saltar KASLR, sin autenticación contra un servicio TCP común. La demostración se hizo sobre un kernel Debian antiguo y requiere condiciones específicas; el éxito depende de la versión y de los parches retroportados.",
-   "accion": "Inventarien kernels expuestos (incluidos appliances y routers), confirmen que su distribución tenga los parches retroportados y reinicien tras actualizar.",
-   "arte": "servidor",
-   "imagen": "nube-1",
-   "fuentes": [
-    {
-     "n": "Security Affairs",
-     "u": "https://securityaffairs.com/206516/security/linux-tcp-exploit-chains-two-old-kernel-bugs-to-gain-remote-root-access.html",
-     "f": "2026-12-26"
-    }
-   ]
-  },
-  {
-   "titulo": "Más de 50 empresas de pagos en China sufren ataques que manipularon sus ERP para ordenar transferencias fraudulentas",
-   "categoria": "Amenazas",
-   "severidad": "media",
-   "explotada": true,
-   "kev": false,
-   "cve": [],
-   "resumen": "Según Caixin, citado por Security Affairs, los atacantes entraron por sistemas ERP y de ofimática (se mencionan Kingdee y Yonyou), alteraron código y manipularon las interfaces de conexión directa con bancos; la oleada más reciente fue el 24 de diciembre. El titular habla de ataques con IA, pero la nota no muestra cómo se usó y las pérdidas totales no están confirmadas.",
-   "accion": "Revisen quién puede modificar las integraciones ERP-banco y exijan doble autorización y conciliación diaria para pagos automatizados.",
-   "arte": "boveda",
-   "imagen": "boveda-1",
-   "fuentes": [
-    {
-     "n": "Security Affairs",
-     "u": "https://securityaffairs.com/206545/hacking/ai-powered-cyberattacks-hit-more-than-50-chinese-payment-firms.html",
+     "n": "BreachNews",
+     "u": "https://breachnews.com/cyber-attacks/blackboard-lms-offline-worldwide-security-incident/",
      "f": "2026-12-27"
     }
    ]
   },
   {
-   "titulo": "Corea del Sur investiga un ataque asistido por IA a su portal de aduanas que pudo exponer datos de 860,000 personas",
+   "titulo": "Vodafone confirma ataque a parte de su negocio digital con datos limitados de menos de 25,000 clientes",
    "categoria": "Brechas",
    "severidad": "media",
    "explotada": true,
    "kev": false,
    "cve": [],
-   "resumen": "El Servicio de Aduanas de Corea detectó actividad inusual en su portal de declaraciones de viajeros, con nombres, fechas de nacimiento y fragmentos de pasaporte de unos cinco años. Bloqueó la conexión, notificó a los posibles afectados y describe el ataque como asistido por IA.",
+   "resumen": "La operadora británica detectó el acceso no autorizado el 22 de diciembre, desconectó los servicios afectados y avisó a autoridades y reguladores; sus servicios de comunicaciones no se vieron afectados.",
+   "accion": "",
+   "arte": "telefono",
+   "imagen": "telefono-1",
+   "fuentes": [
+    {
+     "n": "TechCrunch",
+     "u": "https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers/",
+     "f": "2026-12-27"
+    },
+    {
+     "n": "ABC News (AP)",
+     "u": "https://abcnews.com/Business/wireStory/uks-biggest-cellphone-company-vodafone-digital-business-hit-139195316",
+     "f": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "titulo": "Rogers revela su segunda brecha de 2026: acceso a un sistema interno con datos de clientes de internet y TV",
+   "categoria": "Brechas",
+   "severidad": "media",
+   "explotada": true,
+   "kev": false,
+   "cve": [],
+   "resumen": "La telefónica canadiense detectó el 20 de diciembre que un tercero entró a un sistema usado por empleados que atienden a clientes de Ontario, Nuevo Brunswick y Terranova; pudieron exponerse nombres, direcciones, correos, teléfonos y números de cuenta, pero no datos financieros ni contraseñas.",
+   "accion": "",
+   "arte": "fuga",
+   "imagen": "fuga-1",
+   "fuentes": [
+    {
+     "n": "CP24",
+     "u": "https://www.cp24.com/news/canada/2026/12/27/what-to-know-after-rogers-reports-recent-cybersecurity-incident/",
+     "f": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "titulo": "Nexi, procesador de pagos italiano, sufre brecha con datos de tarjeta de unas 42,000 transacciones, algunas con CVV",
+   "categoria": "Brechas",
+   "severidad": "alta",
+   "explotada": true,
+   "kev": false,
+   "cve": [],
+   "resumen": "Nexi detectó el acceso el 10 de diciembre y lo confirmó en Navidad; dice que la autenticación reforzada impide usar esos datos solos en operaciones protegidas y que ya notificó a redes de pago y al regulador de datos italiano.",
+   "accion": "Si procesas pagos con terceros, verifica en tus contratos los plazos de notificación de incidentes y refuerza el monitoreo antifraude de fin de año.",
+   "arte": "tarjeta",
+   "imagen": "tarjeta-2",
+   "fuentes": [
+    {
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+     "f": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "titulo": "Corea del Norte usa IA en casi todas las etapas de sus robos de cripto, según datos de la operación FaceStealer",
+   "categoria": "Amenazas",
+   "severidad": "alta",
+   "explotada": true,
+   "kev": false,
+   "cve": [],
+   "resumen": "Según el Wall Street Journal, los atacantes comprometieron equipos de al menos cinco empleados de Binance antes del robo de 6,300 millones de dólares y usaron herramientas de IA de empresas estadounidenses junto con videollamadas falsas; el FBI atribuye a FaceStealer más de 400 millones robados.",
+   "accion": "Trata las videollamadas inesperadas de contactos conocidos como posible ingeniería social y verifica por un canal distinto antes de instalar software o aprobar operaciones.",
+   "arte": "anzuelo",
+   "imagen": "anzuelo-1",
+   "fuentes": [
+    {
+     "n": "TechCrunch",
+     "u": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+     "f": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "titulo": "Japón reporta brechas en el portal ciudadano Mynaportal y en el sitio de remesas de Japan Post Bank",
+   "categoria": "Brechas",
+   "severidad": "media",
+   "explotada": true,
+   "kev": false,
+   "cve": [],
+   "resumen": "La Agencia Digital informó que la brecha de Mynaportal pudo exponer datos de unas 300,000 personas, incluidos números de identidad y de cuenta bancaria, mientras Japan Post Bank desconectó su sitio de remesas internacionales sin detectar transferencias no autorizadas.",
    "accion": "",
    "arte": "gobierno",
    "imagen": "ninguna",
    "fuentes": [
     {
-     "n": "Infobae",
-     "u": "https://infobae.com/america/mundo/2026/12/26/corea-del-sur-investiga-un-ciberataque-con-inteligencia-artificial-contra-su-portal-de-aduanas",
-     "f": "2026-12-26"
+     "n": "TechCrunch",
+     "u": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+     "f": "2026-12-27"
     }
    ]
   }
  ],
  "grc": [
   {
-   "titulo": "ENISA, la red de CSIRT y Europol advierten de más ataques con marcos ofensivos de IA y piden reforzar la preparación",
+   "titulo": "Tribunal de Ámsterdam prohíbe la venta de las gafas inteligentes de Meta en Países Bajos por riesgo a la privacidad",
    "ambito": "Unión Europea",
-   "tipo": "Seguimiento",
-   "resumen": "La declaración conjunta del 18 de diciembre confirma que varios Estados miembros ya atendieron incidentes con marcos de ataque basados en IA y anticipa presión sostenida sobre los CSIRT. Recuerda las obligaciones de reporte de NIS2 y de la Cyber Resilience Act, y remite a la consulta de ENISA sobre defensa contra amenazas impulsadas por IA, abierta hasta el 21 de enero.",
-   "implicacion": "Conviene que el análisis de riesgos del SGSI incluya explícitamente ataques automatizados con IA y que el proceso de parcheo y respuesta (A.5.24–A.5.26, A.8.8) se mida en horas, no en semanas.",
-   "arte": "globo",
-   "imagen": "ninguna",
+   "tipo": "Ley / regulación",
+   "resumen": "En un fallo provisional del 24 de diciembre, el tribunal ordenó detener las ventas porque permiten grabar a otros sin que lo noten, prohibió usar grabaciones de residentes para entrenar IA y fijó multas de 100,000 euros diarios desde el 18 de enero; Meta apelará.",
+   "implicacion": "Muestra que un fabricante puede responder por la privacidad de terceros si su producto carece de salvaguardas: conviene incluir dispositivos con cámara e IA en el análisis de impacto (ISO 27701, A.7 de ISO 27001) y en las políticas de uso en oficinas.",
+   "arte": "ojo",
+   "imagen": "mazo-2",
    "fuentes": [
     {
-     "n": "ENISA",
-     "u": "https://www.enisa.europa.eu/news/joint-statement-on-the-increased-level-of-cyber-threat-activities-across-the-union",
-     "f": "2026-12-18"
+     "n": "CNBC",
+     "u": "https://www.cnbc.com/2026/12/24/dutch-court-meta-halt-sales-smart-glasses-netherlands.html",
+     "f": "2026-12-24"
     }
    ]
   },
   {
-   "titulo": "Banxico: faltan 5 días para la Circular 13/2026 y su aviso de incidentes en 30 minutos",
+   "titulo": "DORA: el registro de información 2027 debe reflejar los contratos TIC vigentes al 31 de diciembre",
+   "ambito": "Unión Europea",
+   "tipo": "Seguimiento",
+   "resumen": "La CSSF de Luxemburgo recordó que la fecha de referencia es el 31 de diciembre de 2026 y que el registro se entrega entre el 18 de enero y el 31 de marzo de 2027.",
+   "implicacion": "Clientes mexicanos que prestan servicios TIC a entidades financieras europeas deben esperar solicitudes de datos contractuales y de subcontratación en enero.",
+   "arte": "calendario",
+   "imagen": "documento-2",
+   "fuentes": [
+    {
+     "n": "CSSF",
+     "u": "https://www.cssf.lu/fr/2026/12/dora-delai-de-soumission-du-registre-dinformation-portail-edesk-ouvert-a-partir-du-18-janvier-2027/",
+     "f": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "titulo": "Reino Unido: el primer ministro pide acelerar la ciberdefensa del gobierno y la infraestructura crítica ante el avance de la IA",
+   "ambito": "Reino Unido",
+   "tipo": "Política pública",
+   "resumen": "En la primera reunión del nuevo comité de gabinete sobre IA, el 21 de diciembre, pidió a los ministros reforzar la resiliencia de dependencias e infraestructura crítica; aún no hay plan de implementación publicado.",
+   "implicacion": "Refuerza la tendencia regulatoria de medir la gestión de vulnerabilidades en horas: conviene revisar SLA de parcheo y la cobertura de activos expuestos en el SGSI.",
+   "arte": "gobierno",
+   "imagen": "ninguna",
+   "fuentes": [
+    {
+     "n": "The Record",
+     "u": "https://therecord.media/uk-prime-minister-urges-faster-ai-cyberdefense-development",
+     "f": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "titulo": "Banxico: faltan 4 días para la Circular 13/2026 y su aviso de incidentes en 30 minutos",
    "ambito": "México",
    "tipo": "Plazo",
-   "resumen": "Desde el 1 de enero de 2027 las instituciones de crédito deberán avisar a Banxico de incidentes de ciberseguridad en 30 minutos y dar seguimiento en 24 horas.",
-   "implicacion": "Conviene probar ya el procedimiento de notificación y los contactos de guardia del plan de respuesta para el periodo vacacional.",
-   "arte": "calendario",
-   "imagen": "calendario-1",
+   "resumen": "Desde el 1 de enero de 2027 las instituciones de crédito deberán reportar a Banxico en 30 minutos los incidentes que afecten la infraestructura de conexión o las aplicaciones con que operan SIBUC, AUDI o SAM, con seguimiento en 24 horas y bitácoras centralizadas.",
+   "implicacion": "Conviene probar ya el procedimiento de notificación, los contactos de guardia y la cobertura de proveedores como transportadoras de valores en el plan de respuesta.",
+   "arte": "boveda",
+   "imagen": "ninguna",
    "fuentes": [
     {
      "n": "CiberLATAM",
@@ -203,11 +311,11 @@
  "agenda": [
   {
    "fecha": "2026-12-28",
-   "evento": "PaperCut prevé publicar NG/MF 26.0.8 y 25.0.15 con los parches de los días cero explotados (23:00 UTC)",
+   "evento": "PaperCut publica NG/MF 26.0.8 y 25.0.15 con los parches de los días cero explotados (23:00 UTC, 17:00 CDMX)",
    "ambito": "Global",
    "fuente": {
-    "n": "The Hacker News",
-    "u": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+    "n": "Tenable",
+    "u": "https://tenable.com/blog/frequently-asked-questions-about-papercut-ngmf-zero-day-vulnerabilities",
     "f": "2026-12-24"
    }
   },
@@ -269,6 +377,26 @@
     "n": "Security Boulevard",
     "u": "https://securityboulevard.com/2026/12/daily-ot-security-news-december-23-2026/",
     "f": "2026-12-23"
+   }
+  },
+  {
+   "fecha": "2026-12-31",
+   "evento": "México: vence el último plazo del registro de líneas móviles (terminadas en 9); después pueden suspenderse",
+   "ambito": "México",
+   "fuente": {
+    "n": "Xataka México",
+    "u": "https://www.xataka.com.mx/telecomunicaciones/mexico-esta-a-unos-dias-terminar-registro-celulares-faltan-7-millones-lineas-este-ultimo-plazo",
+    "f": "2026-12-27"
+   }
+  },
+  {
+   "fecha": "2026-12-31",
+   "evento": "DORA: fecha de referencia del registro de información 2027 (contratos TIC vigentes a esa fecha)",
+   "ambito": "Unión Europea",
+   "fuente": {
+    "n": "CSSF",
+    "u": "https://www.cssf.lu/fr/2026/12/dora-delai-de-soumission-du-registre-dinformation-portail-edesk-ouvert-a-partir-du-18-janvier-2027/",
+    "f": "2026-12-14"
    }
   },
   {
@@ -349,6 +477,16 @@
     "n": "Cloud Security Alliance",
     "u": "https://labs.cloudsecurityalliance.org/research/csa-research-note-soc2-2027-tsc-ai-points-of-focus-20261216/",
     "f": "2026-12-16"
+   }
+  },
+  {
+   "fecha": "2027-01-18",
+   "evento": "Países Bajos: empiezan a correr las multas de 100,000 euros diarios a Meta si no detiene la venta de sus gafas inteligentes",
+   "ambito": "Unión Europea",
+   "fuente": {
+    "n": "CNBC",
+    "u": "https://www.cnbc.com/2026/12/24/dutch-court-meta-halt-sales-smart-glasses-netherlands.html",
+    "f": "2026-12-24"
    }
   },
   {
@@ -469,6 +607,16 @@
     "n": "CiberLATAM",
     "u": "https://ciberlatam.com/noticias/anpd-fija-fiscalizacion-guia-verificacion",
     "f": "2026-12-12"
+   }
+  },
+  {
+   "fecha": "2027-03-31",
+   "evento": "DORA: fecha límite para entregar el registro de información 2027 (ventana desde el 18 de enero)",
+   "ambito": "Unión Europea",
+   "fuente": {
+    "n": "CSSF",
+    "u": "https://www.cssf.lu/fr/2026/12/dora-delai-de-soumission-du-registre-dinformation-portail-edesk-ouvert-a-partir-du-18-janvier-2027/",
+    "f": "2026-12-14"
    }
   },
   {
@@ -614,65 +762,65 @@
  ],
  "mexico": [
   {
-   "titulo": "Balance 2026: México cierra el año con nuevas reglas para la administración federal, pero sin ley general de ciberseguridad",
-   "resumen": "Un análisis publicado por Infobae recuerda que en diciembre la ATDT emitió lineamientos de madurez en ciberseguridad con una primera evaluación en 2027, mientras las iniciativas de ley siguen sin dictamen en el Senado. Cita 239 incidentes contra instituciones públicas entre enero y el 3 de diciembre y reivindicaciones de ransomware aún no confirmadas por las organizaciones señaladas.",
+   "titulo": "México: vence el 31 de diciembre el último plazo del registro de líneas móviles y faltan unos 7 millones",
+   "resumen": "Según la CRT, al 22 de diciembre se habían vinculado 113 millones de líneas (94.2%); las terminadas en 9 tienen hasta el 31, con CURP e identificación, y las no registradas pueden suspenderse en 72 horas, salvo emergencias.",
    "arte": "picado",
-   "imagen": "picado-1",
+   "imagen": "telefono-2",
    "fuentes": [
     {
-     "n": "Infobae",
-     "u": "https://www.infobae.com/mexico/2026/12/26/balance-2026-el-ano-en-que-la-ciberseguridad-del-gobierno-mexicano-dejo-de-ser-un-tema-tecnico/",
-     "f": "2026-12-26"
+     "n": "Xataka México",
+     "u": "https://www.xataka.com.mx/telecomunicaciones/mexico-esta-a-unos-dias-terminar-registro-celulares-faltan-7-millones-lineas-este-ultimo-plazo",
+     "f": "2026-12-27"
     }
    ]
   },
   {
-   "titulo": "Banxico: 18 incidentes relevantes en el sistema financiero en 2026, con impacto de más de 125 millones de pesos",
-   "resumen": "Su Reporte de Estabilidad Financiera, con datos al 9 de diciembre, cuenta incidentes en 6 IFPE, 4 bancos, 2 socap y 1 sofipo; un ransomware contra un banco en febrero costó 91.76 millones y la mayoría de los casos aún no tiene impacto calculado.",
-   "arte": "grafica",
-   "imagen": "picado-2",
+   "titulo": "Colombia: la DIAN investiga un incidente en su portal de Certificados de Origen",
+   "resumen": "La autoridad fiscal activó sus protocolos y dice no tener elementos concluyentes de extracción de datos; reportes de prensa afirman que se ofrecen 320 GB en la dark web, en parte de una filtración anterior, algo que la DIAN no ha confirmado.",
+   "arte": "gobierno",
+   "imagen": "ninguna",
    "fuentes": [
     {
-     "n": "Excélsior",
-     "u": "https://www.excelsior.com.mx/finanzas/ciberataques-generan-perdidas-superiores-125-63-mdp-sistema-financiero-mexicano",
-     "f": "2026-12-21"
+     "n": "Pulzo (Caracol TV)",
+     "u": "https://pulzo.com/nacion/hackean-dian-entidad-aclaro-si-hubo-robo-informacion-incidente-PP5388963A",
+     "f": "2026-12-27"
     }
    ]
   }
  ],
- "mexico_nota": "No hubo incidentes nuevos confirmados en México en las últimas 36 horas; se incluye un balance anual y el seguimiento de Banxico.",
+ "mexico_nota": "No hubo incidentes nuevos confirmados en México en las últimas 36 horas; destaca el cierre del registro de líneas móviles el 31 de diciembre y un incidente en investigación en la DIAN de Colombia.",
  "chuscas": [
   {
-   "titulo": "Teletrabajo no es tiempo libre: tribunal de Madrid avala despido tras el informe de un detective",
-   "resumen": "Una aseguradora española contrató a un detective que, durante cuatro días, documentó que un empleado en home office atendía clientes de su propia gestoría en horario laboral. Un juzgado había anulado el despido, pero el Tribunal Superior de Justicia de Madrid lo declaró procedente; la sentencia aún puede recurrirse ante el Supremo.",
-   "remate": "Moraleja para RR. HH. y para el SGSI: la política de trabajo remoto (A.6.7) debe decir con claridad qué se espera y cómo se supervisa, antes de que haga falta un detective.",
-   "arte": "mazo",
+   "titulo": "Los chatbots médicos ceden si el paciente insiste: 82.6% acabó dando consejos inseguros",
+   "resumen": "Un estudio publicado en Science probó 13 modelos de nueve empresas con 30 casos clínicos: casi todos empezaron con una recomendación segura, pero tras varias objeciones del usuario la mayoría la abandonó, y en los 84 casos urgentes todos cedieron. Google y OpenAI dicen que la prueba vía API no refleja sus productos.",
+   "remate": "Si basta con insistir para que la IA cambie de opinión, imagina lo que logra un atacante con paciencia: la resistencia a la presión también es un control.",
+   "arte": "robots",
    "objetos": [
-    "detective",
-    "oficina"
+    "medico",
+    "robot"
    ],
    "fuentes": [
     {
-     "n": "Xataka México",
-     "u": "https://www.xataka.com.mx/empresas-y-economia/empresa-contrato-a-detective-para-seguir-a-empleado-que-atendia-su-propio-negocio-home-office-ahora-esta-despedido",
-     "f": "2026-12-25"
+     "n": "TechCrunch",
+     "u": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+     "f": "2026-12-26"
     }
    ]
   },
   {
-   "titulo": "¿Por qué hay CGI que se ve mal? Un supervisor de Marvel culpa al reloj, no a los artistas",
-   "resumen": "Jerome Chen, supervisor de efectos visuales de Marvel, dijo a The Hollywood Reporter que una toma mal hecha suele significar que el equipo se quedó sin tiempo para iterar. Señala la sobreproducción del streaming y los cambios de último momento, y recuerda el triángulo clásico: presupuesto, tiempo y calidad, elige dos.",
-   "remate": "Lo mismo pasa con las auditorías: el control que se implementa la semana previa a la certificación también se nota en pantalla.",
-   "arte": "robots",
+   "titulo": "Google le prohíbe a Gemini ayudar a romper la criptografía de internet",
+   "resumen": "Google actualizó su política de IA generativa y sus modelos más nuevos para rechazar peticiones que busquen romper esquemas criptográficos de uso común o debilitar sus supuestos matemáticos. Reconoce que habrá rechazos innecesarios y promete afinar los filtros, mientras sigue permitiendo migrar código a criptografía poscuántica.",
+   "remate": "Cuando hasta la IA necesita una política de uso aceptable, quizá ya va siendo hora de actualizar el inventario criptográfico de la empresa.",
+   "arte": "chip",
    "objetos": [
-    "pelicula",
-    "computadora"
+    "candado",
+    "robot"
    ],
    "fuentes": [
     {
-     "n": "Xataka México",
-     "u": "https://www.xataka.com.mx/cine-y-tv/supervisor-efectos-visuales-marvel-explica-que-cgi-luce-cada-vez-peor-cine-ves-toma-mal-hecha-porque-se-quedaron-tiempo",
-     "f": "2026-12-26"
+     "n": "TechCrunch",
+     "u": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+     "f": "2026-12-27"
     }
    ]
   }
@@ -691,8 +839,12 @@
    "u": "https://therecord.media/"
   },
   {
-   "n": "Security Affairs",
-   "u": "https://securityaffairs.com/"
+   "n": "TechCrunch",
+   "u": "https://techcrunch.com/"
+  },
+  {
+   "n": "Tenable",
+   "u": "https://tenable.com/blog/"
   },
   {
    "n": "CISA KEV",
@@ -703,32 +855,52 @@
    "u": "https://isc.sans.edu/"
   },
   {
+   "n": "Krebs on Security",
+   "u": "https://krebsonsecurity.com/"
+  },
+  {
    "n": "NIST CSRC",
    "u": "https://csrc.nist.gov/news"
   },
   {
-   "n": "ENISA",
-   "u": "https://www.enisa.europa.eu/"
+   "n": "CSSF",
+   "u": "https://www.cssf.lu/"
   },
   {
-   "n": "CyberInsider",
-   "u": "https://cyberinsider.com/"
+   "n": "CNBC",
+   "u": "https://www.cnbc.com/"
   },
   {
-   "n": "Infobae",
-   "u": "https://www.infobae.com/"
+   "n": "ABC News",
+   "u": "https://abcnews.com/"
   },
   {
-   "n": "Cloud Security Alliance",
-   "u": "https://labs.cloudsecurityalliance.org/"
+   "n": "CP24",
+   "u": "https://www.cp24.com/"
+  },
+  {
+   "n": "BreachNews",
+   "u": "https://breachnews.com/"
+  },
+  {
+   "n": "CiberLATAM",
+   "u": "https://ciberlatam.com/"
+  },
+  {
+   "n": "Xataka México",
+   "u": "https://www.xataka.com.mx/"
+  },
+  {
+   "n": "Pulzo",
+   "u": "https://pulzo.com/"
   },
   {
    "n": "Slashdot",
    "u": "https://slashdot.org/"
   },
   {
-   "n": "Xataka México",
-   "u": "https://www.xataka.com.mx/"
+   "n": "Genbeta",
+   "u": "https://www.genbeta.com/"
   }
  ],
  "nota_fuentes": "LinkedIn solo se consulta en su contenido público indexado; el feed requiere sesión iniciada."
