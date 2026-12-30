@@ -1,6 +1,6 @@
 {
  "edicion": "2026-12-30",
- "generado": "30 dic 2026, 05:43 (CDMX)",
+ "generado": "30 dic 2026, 05:44 (CDMX)",
  "resumen": "Lo más urgente: CISA agregó a KEV cuatro fallas explotadas, entre ellas la de Nu.Validator que abrió la puerta a la brecha del W3C, con plazo federal al 1 de enero; además, un ladrón de datos para iPhone (P7) infectó miles de equipos en más de 90 países, México incluido, y Google confirmó el robo de código de Gemini 4. En GRC, mañana es la fecha de corte del registro DORA y en 2 días entra en vigor la Circular 13/2026 de Banxico.",
  "noticias": [
   {
@@ -166,9 +166,44 @@
      "f": "2026-12-29"
     }
    ]
+  },
+  {
+   "titulo": "Wyoming declara emergencia por ciberataques y se vuelve el cuarto estado de EE. UU. en hacerlo en diciembre",
+   "categoria": "Amenazas",
+   "severidad": "alta",
+   "explotada": true,
+   "kev": false,
+   "cve": [],
+   "resumen": "El gobernador Mark Gordon declaró el 28 de diciembre estado de emergencia tras un ataque a la nómina estatal el 20 de diciembre y una intrusión el 25 que aprovechó fallas en servidores web y aplicaciones; se tomaron datos personales de algunos residentes. Funcionarios estatales afirman que los atacantes usaron herramientas de IA, algo que no se ha verificado de forma independiente.",
+   "accion": "Revise la exposición de sus servidores web públicos y prepare la respuesta a incidentes para periodos vacacionales.",
+   "arte": "gobierno",
+   "imagen": "ninguna",
+   "fuentes": [
+    {
+     "n": "ABC News",
+     "u": "https://abcnews.com/Politics/wyoming-governor-declares-state-emergency-deploys-national-guard/story?id=139237884",
+     "f": "2026-12-29"
+    }
+   ]
   }
  ],
  "grc": [
+  {
+   "titulo": "NIST publica la versión final de la guía SP 1800-41 para responder y recuperarse de ciberataques en manufactura",
+   "ambito": "NIST",
+   "tipo": "Publicación",
+   "resumen": "El NCCoE de NIST publicó el 29 de diciembre la versión final de SP 1800-41, una guía práctica para que las plantas de manufactura respondan a ciberataques y se recuperen de ellos.",
+   "implicacion": "Es una referencia útil para los planes de continuidad ISO 22301 y los controles de respuesta a incidentes de ISO 27001 en clientes industriales.",
+   "arte": "engrane",
+   "imagen": "engrane-2",
+   "fuentes": [
+    {
+     "n": "NIST CSRC",
+     "u": "https://csrc.nist.gov/News/2026/nccoe-published-the-final-version-of-sp-1800-41",
+     "f": "2026-12-29"
+    }
+   ]
+  },
   {
    "titulo": "El Pentágono presenta una estrategia cibernética que suma a empresas privadas a operaciones ofensivas",
    "ambito": "EE. UU.",
@@ -788,6 +823,14 @@
   {
    "n": "Fortune",
    "u": "https://fortune.com/"
+  },
+  {
+   "n": "ABC News",
+   "u": "https://abcnews.com/"
+  },
+  {
+   "n": "NIST CSRC",
+   "u": "https://csrc.nist.gov/News"
   }
  ],
  "nota_fuentes": "LinkedIn solo se consulta en su contenido público indexado; el feed requiere sesión iniciada."
