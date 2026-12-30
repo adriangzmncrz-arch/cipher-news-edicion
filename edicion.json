@@ -1,321 +1,169 @@
 {
- "edicion": "2026-12-29",
- "generado": "29 dic 2026, 05:55 (CDMX)",
- "resumen": "Lo más urgente: Citrix confirmó robo de datos y credenciales en su nube Endpoint Management por una falla de Apache Axis que ya estaba en KEV, PaperCut liberó los parches de sus días cero explotados y Halo confirmó ataques a HaloPSA autoalojado; también hay explotación en SonicWall SMA 1000 (nuevo en KEV), mailcow/SOGo, UI-TARS y LiteLLM, y la brecha de Ansible Galaxy. En México, H-E-B suspendió sus compras en línea por un acceso no autorizado; en GRC, faltan 2 días para la fecha de corte del registro DORA y 3 para la Circular 13/2026 de Banxico.",
+ "edicion": "2026-12-30",
+ "generado": "30 dic 2026, 05:43 (CDMX)",
+ "resumen": "Lo más urgente: CISA agregó a KEV cuatro fallas explotadas, entre ellas la de Nu.Validator que abrió la puerta a la brecha del W3C, con plazo federal al 1 de enero; además, un ladrón de datos para iPhone (P7) infectó miles de equipos en más de 90 países, México incluido, y Google confirmó el robo de código de Gemini 4. En GRC, mañana es la fecha de corte del registro DORA y en 2 días entra en vigor la Circular 13/2026 de Banxico.",
  "noticias": [
   {
    "principal": true,
-   "titulo": "Citrix confirma robo de datos de clientes en su nube Endpoint Management a través de una falla de Apache Axis ya incluida en KEV",
-   "categoria": "Brechas",
-   "severidad": "critica",
-   "explotada": true,
-   "kev": true,
-   "cve": [
-    "CVE-2026-90436"
-   ],
-   "resumen": "Un atacante entró al servicio en la nube Citrix Endpoint Management, que aún usaba Apache Axis 1.4 sin soporte, y copió datos de algunos clientes: usuarios, correos, teléfonos, ubicación de dispositivos y credenciales, tokens, certificados y llaves configurados en el servicio. La intrusión ocurrió 36 días después de que CISA agregara la falla a su catálogo KEV.",
-   "accion": "Si usan CEM, roten todas las credenciales configuradas (tokens de Apple VPP/DEP, certificado APNs, cuenta LDAP, claves Wi-Fi y VPN) y revisen actividad desde el 24 de diciembre; en XenMobile Server instalen el hotfix de seguridad.",
-   "arte": "nube",
-   "imagen": "nube-1",
-   "fuentes": [
-    {
-     "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
-     "f": "2026-12-29"
-    }
-   ]
-  },
-  {
-   "titulo": "Avance: PaperCut publica NG/MF 26.0.8 y 25.0.15 contra los días cero encadenados para ejecución remota",
-   "categoria": "Vulnerabilidades",
-   "severidad": "critica",
-   "explotada": true,
-   "kev": false,
-   "cve": [
-    "CVE-2026-160619",
-    "CVE-2026-160620",
-    "CVE-2026-160621",
-    "CVE-2026-160616",
-    "CVE-2026-160617",
-    "CVE-2026-150054",
-    "CVE-2026-160618"
-   ],
-   "resumen": "Las actualizaciones corrigen siete fallas, dos críticas; los atacantes encadenaron hasta cuatro para ejecutar código en servidores expuestos. Las versiones 24.x y anteriores no recibirán parche.",
-   "accion": "Actualicen a 26.0.8 (o 25.0.15 en Windows), revisen indicios de compromiso aunque ya hayan parchado y bloqueen el acceso desde internet a los servidores que no puedan actualizar.",
-   "arte": "escudo",
-   "imagen": "escudo-1",
-   "fuentes": [
-    {
-     "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
-     "f": "2026-12-29"
-    }
-   ]
-  },
-  {
-   "titulo": "Avance: Halo confirma explotación de Halo2Shell en servidores HaloPSA autoalojados sin parche",
-   "categoria": "Vulnerabilidades",
-   "severidad": "critica",
-   "explotada": true,
-   "kev": false,
-   "cve": [],
-   "resumen": "La falla, sin CVE, da acceso de administrador y ejecución de comandos en el servidor Windows; hay indicios desde el 27 de diciembre y al menos una organización afectada. La plataforma alojada ya fue parchada y restablecida sin evidencia de compromiso.",
-   "accion": "En HaloPSA autoalojado instalen 2.250.115 (estable) o 2.264.9 (beta) y busquen llaves API, contraseñas o cuentas añadidas aunque ya hayan actualizado.",
-   "arte": "servidor",
-   "imagen": "nube-4",
-   "fuentes": [
-    {
-     "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
-     "f": "2026-12-29"
-    }
-   ]
-  },
-  {
-   "titulo": "CISA agrega a KEV la omisión de autenticación de SonicWall SMA 1000, además de fallas en Movable Type y Rocket Terminal Emulator",
+   "titulo": "CISA agrega a KEV cuatro fallas explotadas en GLPI, CAREL boss y Nu.Validator; esta última fue la puerta de entrada de la brecha del W3C",
    "categoria": "Vulnerabilidades",
    "severidad": "critica",
    "explotada": true,
    "kev": true,
    "cve": [
-    "CVE-2026-152654",
-    "CVE-2026-139968",
-    "CVE-2026-155261"
+    "CVE-2026-161211",
+    "CVE-2026-149358",
+    "CVE-2026-52728",
+    "CVE-2020-15175"
    ],
-   "resumen": "La falla de SMA 1000 (CVSS 9.8) permite a un atacante sin credenciales leer y cambiar la configuración desde la API de la consola de administración; SonicWall la corrigió el 17 de diciembre. CISA la sumó al catálogo el 28 de diciembre junto con dos fallas más.",
-   "accion": "Instalen en SMA 1000 el hotfix 12.4.3-04052 o posterior y limiten la consola de administración y SSH a redes de administración confiables.",
+   "resumen": "CISA sumó el 29 de diciembre a su catálogo KEV fallas en Nu.Validator (CVSS 9.8), en los supervisores CAREL boss (credenciales predecibles, CVSS 9.3) y en GLPI y su plugin genericobject, con plazo federal al 1 de enero. El W3C confirmó que la falla de Nu.Validator le permitió moverse 32 horas por sus sistemas y exponer credenciales, correos, documentos y código fuente.",
+   "accion": "Actualice Nu.Validator a 26.12.22, CAREL boss a SP 1.15.0 o hotfix 20260501, GLPI a 9.5.2 o superior y genericobject a 2.14.15, y revise si hay rastros de intrusión.",
    "arte": "escudo",
-   "imagen": "escudo-2",
+   "imagen": "codigo-2",
    "fuentes": [
     {
-     "n": "CISA",
-     "u": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-     "f": "2026-12-28"
-    },
-    {
      "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
-     "f": "2026-12-18"
+     "u": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+     "f": "2026-12-30"
     }
    ]
   },
   {
-   "titulo": "Explotan una falla sin parche en npm de UI-TARS, el agente de IA de ByteDance, con CVSS 10",
-   "categoria": "IA",
-   "severidad": "critica",
-   "explotada": true,
-   "kev": false,
-   "cve": [
-    "CVE-2026-81735"
-   ],
-   "resumen": "El servidor MCP de UI-TARS ejecuta comandos sin autenticación; ByteDance corrigió en GitHub pero nunca publicó el arreglo en npm y archivó el proyecto. VulnCheck lo registró como explotado y hay otra falla de DNS rebinding sin corregir.",
-   "accion": "Retiren los paquetes mcp-http-server y @agent-infra/mcp-server-commands/filesystem o, como mínimo, ejecútenlos con --host 127.0.0.1.",
-   "arte": "chip",
-   "imagen": "chip-1",
-   "fuentes": [
-    {
-     "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
-     "f": "2026-12-29"
-    }
-   ]
-  },
-  {
-   "titulo": "mailcow advierte ataques contra una falla de SOGo que puede exponer todos los buzones del servidor",
-   "categoria": "Vulnerabilidades",
-   "severidad": "alta",
-   "explotada": true,
-   "kev": false,
-   "cve": [],
-   "resumen": "La falla permite leer archivos del contenedor de SOGo sin iniciar sesión, incluida una credencial maestra de Dovecot con acceso a todos los buzones. La corrección llegó en mailcow 2026-12b el 28 de diciembre; las versiones 2026-12 y 2026-12a siguen vulnerables.",
-   "accion": "Actualicen a mailcow 2026-12b y cambien DOVECOT_MASTER_PASS si lo fijaron a mano; si no pueden, desactiven SOGo temporalmente.",
-   "arte": "correo",
-   "imagen": "correo-2",
-   "fuentes": [
-    {
-     "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
-     "f": "2026-12-29"
-    }
-   ]
-  },
-  {
-   "titulo": "Atacantes comprometen Ansible Galaxy y suben colecciones para robar tokens OAuth de GitHub",
+   "titulo": "Miles de iPhones en más de 90 países, México incluido, infectados con un ladrón de datos que esconde sus servidores en logotipos",
    "categoria": "Amenazas",
    "severidad": "alta",
    "explotada": true,
    "kev": false,
    "cve": [],
-   "resumen": "Desde el 7 de diciembre se subieron 14 colecciones que se ejecutaban durante la importación y buscaban credenciales de nube y los tokens OAuth de GitHub de los usuarios; Galaxy sigue fuera de línea. No se ha confirmado si algún token se usó ni si se alteraron colecciones legítimas.",
-   "accion": "Revoquen la app OAuth «Ansible Galaxy» en GitHub, roten tokens de publicación y verifiquen contra Git todo lo descargado de Galaxy desde el 7 de diciembre.",
-   "arte": "codigo",
-   "imagen": "codigo-1",
-   "fuentes": [
-    {
-     "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
-     "f": "2026-12-29"
-    }
-   ]
-  },
-  {
-   "titulo": "Roban la llave maestra de LiteLLM y crean una clave virtual con presupuesto de un millón de dólares",
-   "categoria": "IA",
-   "severidad": "alta",
-   "explotada": true,
-   "kev": false,
-   "cve": [
-    "CVE-2025-55182",
-    "CVE-2026-42208",
-    "CVE-2026-42271"
-   ],
-   "resumen": "Lupovis describió dos campañas contra pasarelas LiteLLM: una entró por React2Shell en Next.js hasta Kubernetes y validó nueve llaves de proveedores de IA; otra usó inyección SQL para extraer credenciales cifradas.",
-   "accion": "Parchen LiteLLM y Next.js, saquen la llave maestra de las variables de entorno y roten las llaves de proveedores de IA guardadas en la pasarela.",
-   "arte": "llave",
-   "imagen": "llave-1",
-   "fuentes": [
-    {
-     "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
-     "f": "2026-12-28"
-    }
-   ]
-  },
-  {
-   "titulo": "Coinbase confirma robo de unos 84 millones de dólares el día de Navidad por un error en el procesamiento de depósitos",
-   "categoria": "Brechas",
-   "severidad": "alta",
-   "explotada": true,
-   "kev": false,
-   "cve": [],
-   "resumen": "Analistas de blockchain registraron retiros por 84.11 millones de dólares de billeteras calientes hacia 38 billeteras externas; Coinbase dice que el error ya está corregido y que no se tocaron fondos ni cuentas de clientes.",
-   "accion": "",
-   "arte": "boveda",
-   "imagen": "grafica-1",
-   "fuentes": [
-    {
-     "n": "The Record",
-     "u": "https://therecord.media/coinbase-crypto-theft-cyberattack",
-     "f": "2026-12-28"
-    }
-   ]
-  },
-  {
-   "titulo": "Ciberataque a Springer Nature deja fuera de línea a Nature y cientos de revistas científicas desde Nochebuena",
-   "categoria": "Industria",
-   "severidad": "alta",
-   "explotada": false,
-   "kev": false,
-   "cve": [],
-   "resumen": "La editorial, que aloja más del 13% de los artículos científicos del mundo, apagó sistemas por precaución y prevé restablecer el acceso por fases; dice no tener evidencia de afectación a los registros de investigación.",
-   "accion": "",
-   "arte": "lupa",
-   "imagen": "documento-1",
-   "fuentes": [
-    {
-     "n": "The Record",
-     "u": "https://therecord.media/cyberattack-disrupts-access-to-science-journals",
-     "f": "2026-12-28"
-    }
-   ]
-  },
-  {
-   "titulo": "Ciberataque al ayuntamiento de Cracovia interrumpe trámites, pagos y la app de estacionamiento",
-   "categoria": "Amenazas",
-   "severidad": "media",
-   "explotada": false,
-   "kev": false,
-   "cve": [],
-   "resumen": "La ciudad polaca desconectó su infraestructura de internet tras el ataque del 23-24 de diciembre; investiga si hubo robo de datos personales y no ha identificado a los responsables.",
-   "accion": "",
-   "arte": "gobierno",
-   "imagen": "ninguna",
-   "fuentes": [
-    {
-     "n": "The Record",
-     "u": "https://therecord.media/krakow-poland-cyberattack-outages",
-     "f": "2026-12-28"
-    }
-   ]
-  },
-  {
-   "titulo": "La Universidad de Arizona retrasa clases tras un ciberataque que la dejó sin Microsoft 365 ni WiFi",
-   "categoria": "Amenazas",
-   "severidad": "media",
-   "explotada": false,
-   "kev": false,
-   "cve": [],
-   "resumen": "El ataque empezó el 24 de diciembre; la universidad cortó el acceso a los sistemas con credenciales institucionales y no ha dicho de qué tipo de ataque se trata. Duke y Carnegie Mellon reportaron incidentes la semana anterior.",
-   "accion": "",
-   "arte": "servidor",
-   "imagen": "ninguna",
-   "fuentes": [
-    {
-     "n": "The Record",
-     "u": "https://therecord.media/arizona-cyberattack-university-ai",
-     "f": "2026-12-28"
-    }
-   ]
-  },
-  {
-   "titulo": "Despacho parisino que ha representado a Pavel Durov confirma ciberataque reivindicado por Anubis",
-   "categoria": "Ransomware",
-   "severidad": "media",
-   "explotada": false,
-   "kev": false,
-   "cve": [],
-   "resumen": "Darrois Villey Maillot Brochier confirmó el ataque y presentó denuncia; Anubis afirma haber robado cerca de un terabyte, algo que el despacho no ha confirmado. La firma alerta de suplantaciones de sus socios.",
-   "accion": "",
-   "arte": "candado",
-   "imagen": "candado-1",
-   "fuentes": [
-    {
-     "n": "The Record",
-     "u": "https://therecord.media/france-cyberattack-ransomware-anubis",
-     "f": "2026-12-28"
-    }
-   ]
-  },
-  {
-   "titulo": "Lantern VPN: su brecha expuso llaves de firma de Android y Linux, y los APK directos siguen usando una",
-   "categoria": "Brechas",
-   "severidad": "media",
-   "explotada": false,
-   "kev": false,
-   "cve": [],
-   "resumen": "Las descargas directas de Android siguen firmadas con la llave expuesta porque no hay migración publicada; Google Play ya usa una nueva. No hay evidencia pública de actualizaciones falsas.",
-   "accion": "Instalen Lantern solo desde Google Play, lantern.io o GitHub oficial y actualicen el llavero apt en servidores.",
+   "resumen": "iVerify detectó el malware P7, ligado a un kit de exploits derivado de DarkSword, que llega desde sitios falsos de videos y lee la lista de servidores de control oculta en los píxeles de imágenes PNG alojadas en la nube. Roba datos del llavero de iCloud, carteras de criptomonedas, notas y mensajes de WeChat, WhatsApp y Telegram.",
+   "accion": "Actualice los iPhone corporativos a iOS 27.3.1 (o iOS 18.7.13 en equipos antiguos) y reinícielos.",
    "arte": "telefono",
-   "imagen": "llave-2",
+   "imagen": "telefono-1",
    "fuentes": [
     {
      "n": "The Hacker News",
-     "u": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+     "u": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
+     "f": "2026-12-30"
+    }
+   ]
+  },
+  {
+   "titulo": "Google confirma que un atacante robó código de modelos Gemini 4 de un entorno de pruebas en Navidad",
+   "categoria": "IA",
+   "severidad": "alta",
+   "explotada": true,
+   "kev": false,
+   "cve": [],
+   "resumen": "Entre el 24 y el 25 de diciembre, un atacante aprovechó una debilidad ligada a la credencial de un empleado para entrar a un entorno de pruebas en la nube y copiar código de versiones de Gemini 4 Hydrogen y Carbon. Google dice que bloqueó el acceso, que no ve manipulación de modelos ni acceso a datos de clientes y que trabaja con las autoridades.",
+   "accion": "Revise que los entornos de prueba de IA tengan el mismo control de identidades y monitoreo que producción.",
+   "arte": "chip",
+   "imagen": "chip-2",
+   "fuentes": [
+    {
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
      "f": "2026-12-29"
     }
    ]
   },
   {
-   "titulo": "Anthropic retira de Claude Desktop un módulo oculto de inspección del equipo tras críticas de desarrolladores",
-   "categoria": "IA",
-   "severidad": "media",
+   "titulo": "La Apache Software Foundation sufre una intrusión a través de la demo pública de Apache Syncope",
+   "categoria": "Brechas",
+   "severidad": "alta",
+   "explotada": true,
+   "kev": false,
+   "cve": [
+    "CVE-2026-149407"
+   ],
+   "resumen": "La ASF detectó el 8 de diciembre que un intruso usó las credenciales de administrador de la demo pública de Syncope y un conector que ejecuta comandos para llegar a sistemas internos, respaldos y credenciales. Dice que no cree que el código ni las versiones de sus proyectos se hayan visto afectados.",
+   "accion": "Si usa Apache Syncope, actualice a 4.1.5 o 4.2.0, retire el JAR del conector ConnId CMD y reinicie todas las instancias de Syncope Core.",
+   "arte": "servidor",
+   "imagen": "nube-2",
+   "fuentes": [
+    {
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+     "f": "2026-12-30"
+    }
+   ]
+  },
+  {
+   "titulo": "Escape de máquina virtual en QEMU obliga a proveedores de VPS a apagar y encender servidores",
+   "categoria": "Vulnerabilidades",
+   "severidad": "alta",
+   "explotada": false,
+   "kev": false,
+   "cve": [
+    "CVE-2026-137688"
+   ],
+   "resumen": "Una falla de uso tras liberación en vhost-net (CVSS preliminar 8.2) permite que un administrador de una VM ejecute código en el proceso QEMU del anfitrión. Proxmox ya publicó pve-qemu-kvm 11.1.3-5, mientras Debian, Ubuntu y Red Hat aún no tienen paquete corregido; el proveedor alemán netcup exigió apagar y encender los servidores porque un reinicio interno no aplica el arreglo.",
+   "accion": "Aplique el parche de su hipervisor o la mitigación de Red Hat (red virtio en espacio de usuario) y haga un ciclo completo de apagado de las VM.",
+   "arte": "nube",
+   "imagen": "nube-3",
+   "fuentes": [
+    {
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html",
+     "f": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "titulo": "Laravel Livewire corrige una falla crítica que permite ejecutar código PHP sin autenticación",
+   "categoria": "Vulnerabilidades",
+   "severidad": "critica",
    "explotada": false,
    "kev": false,
    "cve": [],
-   "resumen": "La empresa dice que «Umber Finch» fue una prueba antifraude del 15 al 27 de diciembre en menos del 10% de cuentas, que no recogió chats y que borra los datos; reconoce que el código era más amplio de lo necesario.",
-   "accion": "Si su organización permite apps de IA de escritorio, verifiquen que estén en la versión actual e inclúyanlas en la revisión de software de terceros.",
-   "arte": "ojo",
-   "imagen": "ninguna",
+   "resumen": "El aviso GHSA-cj62-77f8-5j8p afecta a Livewire de la 4.3.2 a la 4.4.13 y no tiene más solución que actualizar a la 4.4.14. No se reporta explotación.",
+   "accion": "Actualice livewire/livewire a 4.4.14 y, si sospecha un ataque, rote APP_KEY y las credenciales guardadas.",
+   "arte": "codigo",
+   "imagen": "codigo-3",
    "fuentes": [
     {
-     "n": "Xataka",
-     "u": "https://www.xataka.com/robotica-e-ia/anthropic-retira-vigilante-oculto-claude-admite-que-podia-acceder-a-datos-que-recogio",
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html",
      "f": "2026-12-29"
-    },
+    }
+   ]
+  },
+  {
+   "titulo": "Mistral AI pide rotar credenciales tras una intrusión en sus entornos aislados de Vibe",
+   "categoria": "Brechas",
+   "severidad": "alta",
+   "explotada": true,
+   "kev": false,
+   "cve": [],
+   "resumen": "Mistral confirmó que un intruso accedió en noviembre a entornos aislados de Vibe creados el 3 y 4 de ese mes, donde podía haber código fuente, archivos, historiales de sesión y llaves de API; empezó a avisar a clientes el 24 de diciembre. La empresa admite que no puede precisar qué datos se copiaron.",
+   "accion": "Si su equipo usa Mistral Vibe, rote tokens de GitHub, llaves de API y de nube, y revise los registros de auditoría.",
+   "arte": "llave",
+   "imagen": "llave-3",
+   "fuentes": [
     {
-     "n": "Xataka México",
-     "u": "https://www.xataka.com.mx/robotica-e-ia/umber-finch-anthropic-afirma-que-era-prueba-para-detectar-granjas-cuentas-cierto-que-luce-sospechosamente-como-malware",
+     "n": "TechRadar",
+     "u": "https://techradar.com/pro/security/we-cannot-confirm-precisely-what-data-was-present-mistral-reveals-security-incident-hit-ai-vibe-sandboxes",
      "f": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "titulo": "«BunkerBuster»: falla del kernel de Linux permite llegar a servicios bloqueados por reglas de firewall IPv6",
+   "categoria": "Vulnerabilidades",
+   "severidad": "media",
+   "explotada": false,
+   "kev": false,
+   "cve": [
+    "CVE-2026-157642"
+   ],
+   "resumen": "Ikotas Labs halló una falla presente desde el kernel 3.13 (2014) que permite saltar reglas de firewall IPv6. Está corregida en 6.6.166, 6.12.123, 6.18.69, 7.3.10 y 7.4, pero las ramas 5.10, 5.15 y 6.1 y las grandes distribuciones aún no tienen kernel corregido.",
+   "accion": "Inventaríe los servidores que dependen de filtrado IPv6 en el propio host y aplique el kernel corregido en cuanto su distribución lo publique.",
+   "arte": "router",
+   "imagen": "router-2",
+   "fuentes": [
+    {
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html",
+     "f": "2026-12-29"
     }
    ]
   }
@@ -354,9 +202,9 @@
    ]
   },
   {
-   "titulo": "DORA: el registro de información 2027 debe reflejar los contratos TIC vigentes al 31 de diciembre (faltan 2 días)",
+   "titulo": "DORA: mañana es la fecha de corte del registro de información 2027 (contratos TIC vigentes al 31 de diciembre)",
    "ambito": "Unión Europea",
-   "tipo": "Seguimiento",
+   "tipo": "Plazo",
    "resumen": "La CSSF de Luxemburgo recordó que la fecha de referencia es el 31 de diciembre de 2026 y que el registro se entrega entre el 18 de enero y el 31 de marzo de 2027.",
    "implicacion": "Clientes mexicanos que prestan servicios TIC a entidades financieras europeas deben esperar solicitudes de datos contractuales y de subcontratación en enero.",
    "arte": "calendario",
@@ -370,7 +218,7 @@
    ]
   },
   {
-   "titulo": "Banxico: faltan 3 días para la Circular 13/2026 y su aviso de incidentes en 30 minutos",
+   "titulo": "Banxico: faltan 2 días para la Circular 13/2026 y su aviso de incidentes en 30 minutos",
    "ambito": "México",
    "tipo": "Plazo",
    "resumen": "Desde el 1 de enero de 2027 las instituciones de crédito deberán reportar a Banxico en 30 minutos los incidentes que afecten la infraestructura de conexión o las aplicaciones con que operan SIBUC, AUDI o SAM, con seguimiento en 24 horas y bitácoras centralizadas.",
@@ -515,6 +363,16 @@
     "n": "Código Qro",
     "u": "https://codigoqro.mx/nota/region-4/2026/12/17/gobierno-federal-evaluara-nivel-ciberseguridad-dependencias-2027",
     "f": "2026-12-17"
+   }
+  },
+  {
+   "fecha": "2027-01-01",
+   "evento": "Vence el plazo de CISA para corregir Nu.Validator, CAREL boss, GLPI y genericobject (CVE-2026-161211, CVE-2026-149358, CVE-2026-52728, CVE-2020-15175)",
+   "ambito": "EE. UU.",
+   "fuente": {
+    "n": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+    "f": "2026-12-30"
    }
   },
   {
@@ -830,15 +688,15 @@
  ],
  "mexico": [
   {
-   "titulo": "H-E-B México suspende sus compras en línea tras detectar un acceso no autorizado con datos de clientes",
-   "resumen": "La cadena detectó el acceso el 24 de diciembre; según su investigación preliminar se vieron nombre, correo, teléfono, dirección de entrega e historial de pedidos de algunos clientes, no medios de pago ni contraseñas. Las tiendas físicas siguen abiertas y notificará por correo a los afectados.",
-   "arte": "carrito",
-   "imagen": "carrito-1",
+   "titulo": "México aparece entre los países con iPhones infectados por el ladrón de datos P7",
+   "resumen": "iVerify incluye a México en la lista de más de 90 países donde detectó infecciones de P7 a finales de diciembre; las víctimas llegan desde sitios falsos de videos y libros.",
+   "arte": "picado",
+   "imagen": "picado-1",
    "fuentes": [
     {
-     "n": "Xataka México",
-     "u": "https://www.xataka.com.mx/seguridad/h-e-b-suspende-sus-compras-linea-detectar-acceso-no-autorizado-estos-datos-clientes-involucrados",
-     "f": "2026-12-28"
+     "n": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
+     "f": "2026-12-30"
     }
    ]
   },
@@ -867,72 +725,41 @@
      "f": "2026-12-27"
     }
    ]
-  },
-  {
-   "sin_confirmar": true,
-   "titulo": "El grupo Hyflock afirma haber vulnerado a la SENER y fija un ultimátum para el 30 de diciembre",
-   "resumen": "La afirmación, publicada el 10 de diciembre, no ha sido confirmada por la Secretaría de Energía ni por autoridades.",
-   "arte": "energia",
-   "imagen": "ninguna",
-   "fuentes": [
-    {
-     "n": "Infobae",
-     "u": "https://www.infobae.com/mexico/2026/12/26/balance-2026-el-ano-en-que-la-ciberseguridad-del-gobierno-mexicano-dejo-de-ser-un-tema-tecnico/",
-     "f": "2026-12-26"
-    }
-   ]
   }
  ],
- "mexico_nota": "Incidente nuevo: H-E-B México suspendió su comercio en línea; Banxico reportó 18 incidentes financieros en 2026 y la afirmación de Hyflock contra la SENER sigue sin confirmar.",
+ "mexico_nota": "No se confirmaron incidentes nuevos contra organizaciones mexicanas en las últimas 24 horas; México figura entre los países afectados por la campaña P7 contra iPhone.",
  "chuscas": [
   {
-   "titulo": "Hackean el sistema de tickets del congreso de hackers más famoso de Europa para enviar avisos falsos",
-   "resumen": "Un atacante usó un acceso desprotegido en el Request Tracker del Chaos Computer Club para mandar a 5,144 correos alertas falsas que pedían no asistir al 40C3 en Hamburgo. Lo bloquearon en menos de 20 minutos y frenaron otros 82,849 envíos; varios destinatarios sospecharon y avisaron.",
-   "remate": "Ni los hackers se salvan de los tickets viejos: la correspondencia «borrada» que seguía ahí fue la lista de envío. Retención de datos no es un trámite, es superficie de ataque.",
-   "arte": "burbujas",
+   "titulo": "SpaceX pide permiso para «Lunarlink», una red de 605 satélites para dar conectividad a la Luna",
+   "resumen": "SpaceX solicitó a la FCC el 28 de diciembre una constelación con 288 satélites en órbita lunar y 317 entre la Tierra y la Luna para atender a la superficie y a naves como Starship. La solicitud no dice cuánto costará ni cuándo serían los lanzamientos, y cada satélite duraría hasta cinco años.",
+   "remate": "Por fin un enlace con latencia de 1.3 segundos que nadie podrá culpar al proveedor de internet; eso sí, el análisis de riesgos del SGSI tendrá que agregar «polvo lunar».",
+   "arte": "globo",
    "objetos": [
-    "megafono",
-    "correo"
+    "luna",
+    "satelite"
    ],
    "fuentes": [
     {
-     "n": "The Record",
-     "u": "https://therecord.media/cyberattack-targets-hamburg-hacker-conference",
-     "f": "2026-12-28"
+     "n": "Reuters vía Yahoo News",
+     "u": "https://sg.news.yahoo.com/spacex-seeks-us-approval-lunarlink-162405486.html",
+     "f": "2026-12-29"
     }
    ]
   },
   {
-   "titulo": "ETH Zúrich crea un robot inspirado en los gusanos de arena de Dune que excava y analiza el suelo",
-   "resumen": "El prototipo avanza como lombriz, con dos anclas que se turnan para sujetarse, y mide la resistencia del terreno sin grandes excavaciones. Está pensado para estudios previos a obras y parques eólicos marinos, aunque por ahora solo existe en laboratorio.",
-   "remate": "Un robot que primero revisa el terreno y luego construye: así deberían empezar todos los proyectos, con su análisis de riesgos antes del primer ladrillo.",
-   "arte": "robots",
+   "titulo": "Firefox atribuye más de 8 millones de usuarios a las pantallas de elección de navegador de la UE",
+   "resumen": "El CEO de Mozilla dijo a Fortune que Firefox ganó más de 8 millones de usuarios solo por la Ley de Mercados Digitales. También contó que perdieron un millón cuando Windows 11 avisaba que «funciona mejor con Edge».",
+   "remate": "Moraleja de GRC: un control por defecto decide más que mil políticas; revise qué configuraciones «recomendadas» acepta su organización sin leer.",
+   "arte": "balanza",
    "objetos": [
-    "robot",
-    "herramienta"
+    "computadora",
+    "planeta"
    ],
    "fuentes": [
     {
-     "n": "Xataka",
-     "u": "https://www.xataka.com/magnet/gusanos-arena-dune-tienen-su-version-real-robot-suizo-que-excava-analiza-suelo",
-     "f": "2026-12-28"
-    }
-   ]
-  },
-  {
-   "titulo": "«Agrega volteretas a mi juego»: Codex ya muestra apps de iPhone funcionando sin necesidad de una Mac",
-   "resumen": "OpenAI añadió a Codex Cloud vistas previas en vivo de apps para iPhone y iPad que corren en el navegador; en su demostración, la petición de agregar volteretas a un juego de snowboard produjo un botón de Flip. Para compilar e instalar la app real todavía se necesita una Mac con Xcode.",
-   "remate": "Programar pidiendo piruetas ya es posible; revisar ese código antes de producción sigue siendo obligatorio, con o sin voltereta.",
-   "arte": "telefono",
-   "objetos": [
-    "videojuego",
-    "telefono"
-   ],
-   "fuentes": [
-    {
-     "n": "9to5Mac",
-     "u": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
-     "f": "2026-12-28"
+     "n": "Fortune",
+     "u": "https://fortune.com/2026/12/29/firefox-browser-revenue-ceo-anthony-enzor-demeo-interview/",
+     "f": "2026-12-29"
     }
    ]
   }
@@ -943,76 +770,24 @@
    "u": "https://thehackernews.com/"
   },
   {
-   "n": "SecurityWeek",
+   "n": "SecurityWeek (portada)",
    "u": "https://www.securityweek.com/"
   },
   {
-   "n": "The Record",
-   "u": "https://therecord.media/"
-  },
-  {
-   "n": "CISA",
-   "u": "https://www.cisa.gov/news-events/cybersecurity-advisories"
-  },
-  {
-   "n": "Krebs on Security",
-   "u": "https://krebsonsecurity.com/"
-  },
-  {
-   "n": "SANS ISC",
-   "u": "https://isc.sans.edu/"
-  },
-  {
-   "n": "NIST CSRC",
-   "u": "https://csrc.nist.gov/news"
-  },
-  {
-   "n": "IAPP",
-   "u": "https://iapp.org/news"
-  },
-  {
-   "n": "FPF",
-   "u": "https://fpf.org/"
-  },
-  {
-   "n": "Xataka México",
-   "u": "https://www.xataka.com.mx/"
-  },
-  {
-   "n": "Xataka",
-   "u": "https://www.xataka.com/"
-  },
-  {
-   "n": "Genbeta",
-   "u": "https://www.genbeta.com/"
-  },
-  {
-   "n": "Infobae México",
-   "u": "https://www.infobae.com/mexico/"
-  },
-  {
-   "n": "Excélsior",
-   "u": "https://www.excelsior.com.mx/"
-  },
-  {
-   "n": "Revista Economía",
-   "u": "https://www.revistaeconomia.com/"
+   "n": "TechRadar",
+   "u": "https://techradar.com/"
   },
   {
    "n": "Slashdot",
    "u": "https://slashdot.org/"
   },
   {
-   "n": "TechCrunch",
-   "u": "https://techcrunch.com/"
+   "n": "Reuters vía Yahoo News",
+   "u": "https://sg.news.yahoo.com/"
   },
   {
-   "n": "9to5Mac",
-   "u": "https://9to5mac.com/"
-  },
-  {
-   "n": "Generation NT",
-   "u": "https://www.generation-nt.com/"
+   "n": "Fortune",
+   "u": "https://fortune.com/"
   }
  ],
  "nota_fuentes": "LinkedIn solo se consulta en su contenido público indexado; el feed requiere sesión iniciada."
